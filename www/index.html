@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جویا | پیش‌نمایش اپ</title>
+<style>
+:root{--bg:#EEF2F6;--surf:#fff;--ink:#18233A;--mut:#5B6780;--acc:#1F7A7A;--acc-ink:#fff;--gold:#B98A2C;--line:#D9E0EA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--surf:#18233A;--ink:#EAF0F8;--mut:#9AA8C0;--acc:#4FB3B0;--acc-ink:#0F1726;--gold:#E0B85A;--line:#2A3752;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1726;--surf:#18233A;--ink:#EAF0F8;--mut:#9AA8C0;--acc:#4FB3B0;--acc-ink:#0F1726;--gold:#E0B85A;--line:#2A3752;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,sans-serif}
+.app{max-width:440px;margin:0 auto;min-height:100vh;padding:0 18px 150px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
+header b{font-size:22px;font-weight:800}
+.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+h1{font-size:26px;line-height:1.5;font-weight:800;margin:18px 0 14px}
+h2{font-size:17px;font-weight:600;margin:26px 0 10px}
+.view{display:none}.view.on{display:block}
+.door{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:14px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
+.door:nth-of-type(2){border-inline-start-color:var(--gold)}
+.door:nth-of-type(3){border-inline-start-color:var(--ink)}
+.door strong{display:block;font-size:18px}
+.door span{color:var(--mut);font-size:14px}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;cursor:pointer}
+.thumb{flex:none;width:64px;height:64px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:24px}
+.thumb.g{background:var(--gold)}.thumb.d{background:var(--ink);color:var(--bg)}
+.row b{display:block;font-weight:600;line-height:1.5}
+.row small{color:var(--mut)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chip{flex:none;font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:3px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav{position:fixed;inset:auto 0 0 0;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{max-width:440px;margin:0 auto;display:flex}
+nav button{flex:1;font:inherit;font-size:12px;color:var(--mut);background:none;border:0;padding:8px 0 6px;cursor:pointer}
+nav button span{display:block;font-size:20px;line-height:1.2}
+nav button[aria-selected="true"]{color:var(--acc);font-weight:600}
+#mini{position:fixed;inset-inline:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-width:416px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:12px;z-index:4}
+#mini.on{display:flex}
+#mini .t{flex:1;min-width:0;font-size:14px}
+#mini .bar{background:rgba(128,128,128,.4)}
+#mini button{font:inherit;font-size:20px;background:var(--acc);color:var(--acc-ink);border:0;border-radius:50%;width:40px;height:40px;cursor:pointer}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 30px}
+.sheet.on{display:block}
+.sheet .in{max-width:440px;margin:0 auto}
+.x{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:2px 14px;cursor:pointer}
+.screen{aspect-ratio:16/9;background:#0b1220;border-radius:14px;display:grid;place-items:center;margin:16px 0 8px}
+.screen button{font-size:30px;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.note{font-size:13px;color:var(--mut);background:var(--surf);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:22px}
+#txt{font-size:19px;line-height:2.1}
+.tools{display:flex;gap:8px;margin:12px 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><b>جویا</b><span class="tag">پیش‌نمایش · محتوای نمونه</span></header>
+
+<section class="view on" id="v-home">
+<h1>امروز از کجا شروع کنیم؟</h1>
+<button class="door" data-go="eft"><strong>EFT</strong><span>کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی</span></button>
+<button class="door" data-go="tas"><strong>تسلط</strong><span>بازپس‌گیری اختیار</span></button>
+<button class="door" data-go="n7"><strong>نت هفتم</strong><span>جست‌وجوی چیزی فراتر از ذهن محدود</span></button>
+<h2>ادامه بده</h2>
+<button class="row" data-open="v0"><div class="thumb">▶</div><div style="flex:1"><b>آشنایی با EFT (نمونه)</b><small>ویدیو · ۱۲:۴۰</small><div class="bar"><i style="width:35%"></i></div></div></button>
+<h2>تازه‌ها</h2>
+<div id="fresh"></div>
+</section>
+
+<section class="view" id="v-video"><h1>ویدیوها</h1><div class="chips" data-for="video"></div><div id="l-video"></div></section>
+<section class="view" id="v-audio"><h1>صوت‌ها</h1><div class="chips" data-for="audio"></div><div id="l-audio"></div></section>
+<section class="view" id="v-book"><h1>کتاب‌ها</h1><div class="chips" data-for="book"></div><div id="l-book"></div></section>
+<p class="note">این صفحه فقط نمایشی است. در نسخه‌ی واقعی، فهرست‌ها از همان پنل‌ها و کانال‌های ربات خوانده می‌شوند.</p>
+</div>
+
+<div id="mini"><button id="mp" aria-label="پخش یا توقف">▶</button><div class="t"><div id="mt"></div><div class="bar"><i id="mb"></i></div></div></div>
+
+<nav><div role="tablist">
+<button role="tab" data-tab="home" aria-selected="true"><span>⌂</span>خانه</button>
+<button role="tab" data-tab="video" aria-selected="false"><span>▶</span>ویدیو</button>
+<button role="tab" data-tab="audio" aria-selected="false"><span>♪</span>صوت</button>
+<button role="tab" data-tab="book" aria-selected="false"><span>▤</span>کتاب</button>
+</div></nav>
+
+<div class="sheet" id="s-video"><div class="in"><button class="x" data-close>بستن</button>
+<div class="screen"><button id="vp" aria-label="پخش">▶</button></div>
+<div class="bar"><i id="vb"></i></div><h2 id="vt"></h2></div></div>
+
+<div class="sheet" id="s-book"><div class="in"><button class="x" data-close>بستن</button>
+<h2 id="bt"></h2>
+<div class="tools"><button class="chip" id="fm">A−</button><button class="chip" id="fp">A+</button></div>
+<div id="txt"></div></div></div>
+
+<script>
+var P={eft:"EFT",tas:"تسلط",n7:"نت هفتم"};
+var D=[
+{id:"v0",k:"video",p:"eft",t:"آشنایی با EFT (نمونه)",d:"۱۲:۴۰"},
+{id:"v1",k:"video",p:"tas",t:"گام اول تسلط (نمونه)",d:"۱۸:۰۵"},
+{id:"v2",k:"video",p:"n7",t:"درباره‌ی نت هفتم (نمونه)",d:"۲۱:۳۰"},
+{id:"a0",k:"audio",p:"eft",t:"تمرین آرام‌سازی (نمونه)",d:"۰۹:۱۰"},
+{id:"a1",k:"audio",p:"tas",t:"گفتگو درباره‌ی اختیار (نمونه)",d:"۲۵:۰۰"},
+{id:"a2",k:"audio",p:"n7",t:"تأمل شبانه (نمونه)",d:"۱۴:۲۰"},
+{id:"b0",k:"book",p:"eft",t:"کتاب نمونه‌ی EFT",d:"۴۲ صفحه"},
+{id:"b1",k:"book",p:"tas",t:"کتاب نمونه‌ی تسلط",d:"۶۸ صفحه"},
+{id:"b2",k:"book",p:"n7",t:"کتاب نمونه‌ی نت هفتم",d:"۵۵ صفحه"}];
+var IC={video:["▶",""],audio:["♪","g"],book:["▤","d"]},KL={video:"ویدیو",audio:"صوت",book:"کتاب"};
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var filt={video:"",audio:"",book:""};
+function row(x){return '<button class="row" data-open="'+x.id+'"><div class="thumb '+IC[x.k][1]+'">'+IC[x.k][0]+'</div><div><b>'+x.t+'</b><small>'+KL[x.k]+' · '+P[x.p]+' · '+x.d+'</small></div></button>'}
+function draw(k){
+ $("#l-"+k).innerHTML=D.filter(function(x){return x.k==k&&(!filt[k]||x.p==filt[k])}).map(row).join("")||"<p>موردی در این مسیر نیست.</p>";
+ $('.chips[data-for="'+k+'"]').innerHTML=[["","همه"],["eft","EFT"],["tas","تسلط"],["n7","نت هفتم"]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" data-k="'+k+'" aria-pressed="'+(filt[k]==c[0])+'">'+c[1]+'</button>'}).join("");
+}
+function tab(n){
+ $$(".view").forEach(function(v){v.classList.toggle("on",v.id=="v-"+n)});
+ $$("nav [data-tab]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab==n)});
+ window.scrollTo(0,0);
+}
+$("#fresh").innerHTML=[D[3],D[7]].map(row).join("");
+["video","audio","book"].forEach(draw);
+var tm=null,pr=0,cur=null;
+function setPlay(on){
+ $("#mp").textContent=on?"❚❚":"▶";clearInterval(tm);
+ if(on)tm=setInterval(function(){pr=(pr+1)%101;$("#mb").style.width=pr+"%"},300);
+}
+var vtm=null,vpr=0;
+function vplay(on){
+ $("#vp").textContent=on?"❚❚":"▶";clearInterval(vtm);
+ if(on)vtm=setInterval(function(){vpr=(vpr+1)%101;$("#vb").style.width=vpr+"%"},300);
+}
+var BT=["این یک متن نمونه برای نمایش صفحه‌ی خواندن است. در نسخه‌ی واقعی، متن کتاب از فایل‌های کانال شما خوانده می‌شود.","اندازه‌ی نوشته را با دکمه‌های بالا تغییر دهید تا ببینید خواندن روی گوشی چطور می‌شود.","فاصله‌ی خطوط، رنگ پس‌زمینه و حالت شب هم همین‌جا قابل تنظیم خواهد بود."];
+var fs=19;
+function open(id){
+ var x=D.filter(function(d){return d.id==id})[0];
+ if(x.k=="video"){$("#vt").textContent=x.t;vpr=0;$("#vb").style.width="0";vplay(false);$("#s-video").classList.add("on")}
+ else if(x.k=="audio"){cur=x;$("#mt").textContent=x.t;$("#mini").classList.add("on");pr=0;setPlay(true)}
+ else{$("#bt").textContent=x.t;$("#txt").innerHTML=BT.map(function(t){return "<p>"+t+"</p>"}).join("");$("#s-book").classList.add("on")}
+}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("button");if(!t)return;
+ if(t.dataset.tab)tab(t.dataset.tab);
+ else if(t.dataset.go){["video","audio","book"].forEach(function(k){filt[k]=t.dataset.go;draw(k)});tab("video")}
+ else if(t.dataset.open)open(t.dataset.open);
+ else if(t.dataset.f!==undefined){filt[t.dataset.k]=t.dataset.f;draw(t.dataset.k)}
+ else if(t.hasAttribute("data-close")){$$(".sheet").forEach(function(s){s.classList.remove("on")});vplay(false)}
+ else if(t.id=="mp")setPlay($("#mp").textContent=="▶");
+ else if(t.id=="vp")vplay($("#vp").textContent=="▶");
+ else if(t.id=="fp"||t.id=="fm"){fs=Math.max(15,Math.min(30,fs+(t.id=="fp"?2:-2)));$("#txt").style.fontSize=fs+"px"}
+});
+</script>
+</body>
+</html>
