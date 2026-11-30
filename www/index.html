@@ -3,153 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>جویا | پیش‌نمایش اپ</title>
+<title>joyaeft</title>
 <style>
 :root{--bg:#EEF2F6;--surf:#fff;--ink:#18233A;--mut:#5B6780;--acc:#1F7A7A;--acc-ink:#fff;--gold:#B98A2C;--line:#D9E0EA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--surf:#18233A;--ink:#EAF0F8;--mut:#9AA8C0;--acc:#4FB3B0;--acc-ink:#0F1726;--gold:#E0B85A;--line:#2A3752;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1726;--surf:#18233A;--ink:#EAF0F8;--mut:#9AA8C0;--acc:#4FB3B0;--acc-ink:#0F1726;--gold:#E0B85A;--line:#2A3752;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,sans-serif}
-.app{max-width:440px;margin:0 auto;min-height:100vh;padding:0 18px 150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Tahoma,sans-serif}
+.app{max-width:440px;margin:0 auto;min-height:100vh;padding:0 18px 100px}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
-header b{font-size:22px;font-weight:800}
+header b{font-size:22px}
 .tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
-h1{font-size:26px;line-height:1.5;font-weight:800;margin:18px 0 14px}
-h2{font-size:17px;font-weight:600;margin:26px 0 10px}
+h1{font-size:24px;line-height:1.5;margin:16px 0 8px}
+h2{font-size:16px;color:var(--mut);margin:22px 0 8px}
 .view{display:none}.view.on{display:block}
-.door{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:14px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
-.door:nth-of-type(2){border-inline-start-color:var(--gold)}
-.door:nth-of-type(3){border-inline-start-color:var(--ink)}
-.door strong{display:block;font-size:18px}
-.door span{color:var(--mut);font-size:14px}
 .row{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;cursor:pointer}
-.thumb{flex:none;width:64px;height:64px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:24px}
-.thumb.g{background:var(--gold)}.thumb.d{background:var(--ink);color:var(--bg)}
+.thumb{flex:none;width:52px;height:52px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:22px}
+.thumb.l{background:var(--line);color:var(--mut)}
 .row b{display:block;font-weight:600;line-height:1.5}
 .row small{color:var(--mut)}
-.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;width:0;background:var(--acc)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-.chip{flex:none;font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:3px 14px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:4px 16px;cursor:pointer}
+.btn{font:inherit;width:100%;background:var(--acc);color:var(--acc-ink);border:0;border-radius:12px;padding:12px;cursor:pointer;font-size:16px}
+input{font:inherit;width:100%;text-align:center;letter-spacing:6px;font-size:22px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);margin:10px 0}
+.m{color:var(--mut)}
+.msg{background:var(--surf);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:14px 0}
 nav{position:fixed;inset:auto 0 0 0;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav div{max-width:440px;margin:0 auto;display:flex}
 nav button{flex:1;font:inherit;font-size:12px;color:var(--mut);background:none;border:0;padding:8px 0 6px;cursor:pointer}
 nav button span{display:block;font-size:20px;line-height:1.2}
 nav button[aria-selected="true"]{color:var(--acc);font-weight:600}
-#mini{position:fixed;inset-inline:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-width:416px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:12px;z-index:4}
-#mini.on{display:flex}
-#mini .t{flex:1;min-width:0;font-size:14px}
-#mini .bar{background:rgba(128,128,128,.4)}
-#mini button{font:inherit;font-size:20px;background:var(--acc);color:var(--acc-ink);border:0;border-radius:50%;width:40px;height:40px;cursor:pointer}
 .sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 30px}
 .sheet.on{display:block}
 .sheet .in{max-width:440px;margin:0 auto}
 .x{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:2px 14px;cursor:pointer}
-.screen{aspect-ratio:16/9;background:#0b1220;border-radius:14px;display:grid;place-items:center;margin:16px 0 8px}
-.screen button{font-size:30px;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
-.note{font-size:13px;color:var(--mut);background:var(--surf);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:22px}
-#txt{font-size:19px;line-height:2.1}
-.tools{display:flex;gap:8px;margin:12px 0}
+video,audio,img{width:100%;border-radius:12px;margin:14px 0;background:#0b1220}
+audio{background:none}
+a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="app">
-<header><b>جویا</b><span class="tag">پیش‌نمایش · محتوای نمونه</span></header>
-
-<section class="view on" id="v-home">
-<h1>امروز از کجا شروع کنیم؟</h1>
-<button class="door" data-go="eft"><strong>EFT</strong><span>کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی</span></button>
-<button class="door" data-go="tas"><strong>تسلط</strong><span>بازپس‌گیری اختیار</span></button>
-<button class="door" data-go="n7"><strong>نت هفتم</strong><span>جست‌وجوی چیزی فراتر از ذهن محدود</span></button>
-<h2>ادامه بده</h2>
-<button class="row" data-open="v0"><div class="thumb">▶</div><div style="flex:1"><b>آشنایی با EFT (نمونه)</b><small>ویدیو · ۱۲:۴۰</small><div class="bar"><i style="width:35%"></i></div></div></button>
-<h2>تازه‌ها</h2>
-<div id="fresh"></div>
-</section>
-
-<section class="view" id="v-video"><h1>ویدیوها</h1><div class="chips" data-for="video"></div><div id="l-video"></div></section>
-<section class="view" id="v-audio"><h1>صوت‌ها</h1><div class="chips" data-for="audio"></div><div id="l-audio"></div></section>
-<section class="view" id="v-book"><h1>کتاب‌ها</h1><div class="chips" data-for="book"></div><div id="l-book"></div></section>
-<p class="note">این صفحه فقط نمایشی است. در نسخه‌ی واقعی، فهرست‌ها از همان پنل‌ها و کانال‌های ربات خوانده می‌شوند.</p>
+<header><b>joyaeft</b><span class="tag">نسخه‌ی آزمایشی</span></header>
+<section class="view on" id="v-home"><h1>محتوا</h1><div id="plist"></div></section>
+<section class="view" id="v-acc"><h1>حساب</h1><div id="acc"></div></section>
 </div>
-
-<div id="mini"><button id="mp" aria-label="پخش یا توقف">▶</button><div class="t"><div id="mt"></div><div class="bar"><i id="mb"></i></div></div></div>
-
 <nav><div role="tablist">
-<button role="tab" data-tab="home" aria-selected="true"><span>⌂</span>خانه</button>
-<button role="tab" data-tab="video" aria-selected="false"><span>▶</span>ویدیو</button>
-<button role="tab" data-tab="audio" aria-selected="false"><span>♪</span>صوت</button>
-<button role="tab" data-tab="book" aria-selected="false"><span>▤</span>کتاب</button>
+<button role="tab" data-tab="home" aria-selected="true"><span>▤</span>محتوا</button>
+<button role="tab" data-tab="acc" aria-selected="false"><span>●</span>حساب</button>
 </div></nav>
-
-<div class="sheet" id="s-video"><div class="in"><button class="x" data-close>بستن</button>
-<div class="screen"><button id="vp" aria-label="پخش">▶</button></div>
-<div class="bar"><i id="vb"></i></div><h2 id="vt"></h2></div></div>
-
-<div class="sheet" id="s-book"><div class="in"><button class="x" data-close>بستن</button>
-<h2 id="bt"></h2>
-<div class="tools"><button class="chip" id="fm">A−</button><button class="chip" id="fp">A+</button></div>
-<div id="txt"></div></div></div>
-
+<div class="sheet" id="s-items"><div class="in"><button class="x" data-close="s-items">بستن</button><h1 id="it-t"></h1><div id="it-l"></div></div></div>
+<div class="sheet" id="s-view"><div class="in"><button class="x" data-close="s-view">بستن</button><h1 id="vw-t"></h1><div id="vw-b"></div></div></div>
 <script>
-var P={eft:"EFT",tas:"تسلط",n7:"نت هفتم"};
-var D=[
-{id:"v0",k:"video",p:"eft",t:"آشنایی با EFT (نمونه)",d:"۱۲:۴۰"},
-{id:"v1",k:"video",p:"tas",t:"گام اول تسلط (نمونه)",d:"۱۸:۰۵"},
-{id:"v2",k:"video",p:"n7",t:"درباره‌ی نت هفتم (نمونه)",d:"۲۱:۳۰"},
-{id:"a0",k:"audio",p:"eft",t:"تمرین آرام‌سازی (نمونه)",d:"۰۹:۱۰"},
-{id:"a1",k:"audio",p:"tas",t:"گفتگو درباره‌ی اختیار (نمونه)",d:"۲۵:۰۰"},
-{id:"a2",k:"audio",p:"n7",t:"تأمل شبانه (نمونه)",d:"۱۴:۲۰"},
-{id:"b0",k:"book",p:"eft",t:"کتاب نمونه‌ی EFT",d:"۴۲ صفحه"},
-{id:"b1",k:"book",p:"tas",t:"کتاب نمونه‌ی تسلط",d:"۶۸ صفحه"},
-{id:"b2",k:"book",p:"n7",t:"کتاب نمونه‌ی نت هفتم",d:"۵۵ صفحه"}];
-var IC={video:["▶",""],audio:["♪","g"],book:["▤","d"]},KL={video:"ویدیو",audio:"صوت",book:"کتاب"};
-var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var filt={video:"",audio:"",book:""};
-function row(x){return '<button class="row" data-open="'+x.id+'"><div class="thumb '+IC[x.k][1]+'">'+IC[x.k][0]+'</div><div><b>'+x.t+'</b><small>'+KL[x.k]+' · '+P[x.p]+' · '+x.d+'</small></div></button>'}
-function draw(k){
- $("#l-"+k).innerHTML=D.filter(function(x){return x.k==k&&(!filt[k]||x.p==filt[k])}).map(row).join("")||"<p>موردی در این مسیر نیست.</p>";
- $('.chips[data-for="'+k+'"]').innerHTML=[["","همه"],["eft","EFT"],["tas","تسلط"],["n7","نت هفتم"]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" data-k="'+k+'" aria-pressed="'+(filt[k]==c[0])+'">'+c[1]+'</button>'}).join("");
+var API="https://web-production-bf98e4f2.up.railway.app/api";
+var BOT="https://t.me/joyaEFT_bot";
+var tok="";try{tok=localStorage.getItem("jt")||""}catch(e){}
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function api(path,opt){
+ opt=opt||{};opt.headers=Object.assign({},tok?{Authorization:"Bearer "+tok}:{},opt.headers||{});
+ return fetch(API+path,opt).then(function(r){return r.json().catch(function(){return null}).then(function(j){return{s:r.status,j:j}})});
+}
+function fileUrl(id){return API+"/items/"+id+"/file"+(tok?"?t="+encodeURIComponent(tok):"")}
+var GN={intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"ویژه",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"};
+var GO=["intro","free","path","special","vip","podcast","practice","extra"];
+var KI={video:"▶",audio:"♪",voice:"♪",pdf:"▤",document:"▤",photo:"▣",link:"↗",text:"≡"};
+var panels=[];
+function loadPanels(){
+ $("#plist").innerHTML='<p class="m">در حال بارگذاری…</p>';
+ api("/panels").then(function(r){
+  if(r.s!=200||!r.j)throw 0;
+  panels=r.j.panels;var h="";
+  GO.forEach(function(g){
+   var ps=panels.filter(function(p){return p.group==g});
+   if(!ps.length)return;
+   h+="<h2>"+(GN[g]||g)+"</h2>";
+   ps.forEach(function(p){
+    h+='<button class="row" data-slug="'+esc(p.slug)+'"><div class="thumb'+(p.locked?" l":"")+'">'+(p.locked?"🔒":"▤")+'</div><div><b>'+esc(p.title)+'</b><small>'+p.count+' مورد · '+(p.paid?(p.locked?"پولی":"خریداری‌شده"):"رایگان")+'</small></div></button>';
+   });
+  });
+  $("#plist").innerHTML=h||'<p class="m">فعلاً محتوایی نیست.</p>';
+ }).catch(function(){
+  $("#plist").innerHTML='<div class="msg">اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.</div><button class="chip" data-retry>تلاش دوباره</button>';
+ });
+}
+function botBtn(){return '<p><a href="'+BOT+'" target="_blank" rel="noopener">باز کردن ربات تلگرام</a></p>'}
+function openPanel(slug){
+ var p=panels.filter(function(x){return x.slug==slug})[0];if(!p)return;
+ $("#it-t").textContent=p.title;$("#it-l").innerHTML='<p class="m">در حال بارگذاری…</p>';
+ $("#s-items").classList.add("on");
+ api("/panels/"+encodeURIComponent(slug)+"/items").then(function(r){
+  if(r.s==401){$("#it-l").innerHTML='<div class="msg">برای این بخش باید وارد شوید.<br>از بخش «حساب» با کد ورود وارد شوید.</div>';return}
+  if(r.s==403){$("#it-l").innerHTML='<div class="msg">این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.</div>'+botBtn();return}
+  if(r.s!=200||!r.j)throw 0;
+  var its=r.j.items;
+  window._items=its;
+  $("#it-l").innerHTML=its.length?its.map(function(i,n){
+   return '<button class="row" data-n="'+n+'"><div class="thumb">'+(KI[i.kind]||"≡")+'</div><div><b>'+esc(i.title||"بدون عنوان")+'</b></div></button>';
+  }).join(""):'<p class="m">این بخش هنوز محتوایی ندارد.</p>';
+ }).catch(function(){$("#it-l").innerHTML='<div class="msg">اتصال به سرور برقرار نشد.</div>'});
+}
+function show(title,html){$("#vw-t").textContent=title;$("#vw-b").innerHTML=html;$("#s-view").classList.add("on")}
+function openItem(i){
+ var body=i.body?'<p>'+esc(i.body).replace(/\n/g,"<br>")+'</p>':"";
+ if(!i.hasFile||i.kind=="text"||i.kind=="link"){
+  var l=i.url?'<p><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.url)+'</a></p>':"";
+  show(i.title,body+l||'<p class="m">این مورد فایلی ندارد.</p>');return;
+ }
+ show(i.title,'<p class="m">در حال آماده‌سازی…</p>');
+ var u=fileUrl(i.id);
+ fetch(u,{headers:{Range:"bytes=0-0"}}).then(function(r){
+  if(r.status==413){show(i.title,'<div class="msg">این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.</div>'+botBtn());return}
+  if(r.status==401||r.status==403){show(i.title,'<div class="msg">برای دیدن این مورد باید وارد شوید و بخش را خریده باشید.</div>'+botBtn());return}
+  if(r.status!=200&&r.status!=206){show(i.title,'<div class="msg">فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.</div>');return}
+  var k=i.kind,h;
+  if(k=="video")h='<video controls playsinline preload="metadata" src="'+esc(u)+'"></video>';
+  else if(k=="audio"||k=="voice")h='<audio controls preload="metadata" src="'+esc(u)+'"></audio>';
+  else if(k=="photo")h='<img alt="" src="'+esc(u)+'">';
+  else h='<p><a href="'+esc(u)+'" target="_blank" rel="noopener">باز کردن یا دانلود فایل</a></p>';
+  show(i.title,h+body);
+ }).catch(function(){show(i.title,'<div class="msg">اتصال به سرور برقرار نشد.</div>')});
+}
+function drawAcc(){
+ if(tok){
+  $("#acc").innerHTML='<p class="m">در حال بارگذاری…</p>';
+  api("/me").then(function(r){
+   if(r.s!=200){tok="";try{localStorage.removeItem("jt")}catch(e){}drawAcc();return}
+   $("#acc").innerHTML='<div class="msg">وارد شده‌اید'+(r.j.name?": "+esc(r.j.name):"")+'.<br>بخش‌های پولی فعال برای شما: '+r.j.panels.length+'</div><button class="btn" id="out">خروج</button>';
+  }).catch(function(){$("#acc").innerHTML='<div class="msg">اتصال به سرور برقرار نشد.</div>'});
+  return;
+ }
+ $("#acc").innerHTML='<div class="msg">محتوای رایگان بدون ورود دیده می‌شود. برای بخش‌های پولی که خریده‌اید وارد شوید:<br>۱. در ربات تلگرام دستور /appcode را بفرستید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.</div>'+botBtn()+'<input id="code" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="off"><button class="btn" id="login">ورود</button><p class="m" id="lerr"></p>';
+}
+function login(){
+ var c=$("#code").value.trim();if(c.length!=6)return;
+ $("#lerr").textContent="";
+ api("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:c})}).then(function(r){
+  if(r.s==200&&r.j&&r.j.token){tok=r.j.token;try{localStorage.setItem("jt",tok)}catch(e){}drawAcc();loadPanels()}
+  else if(r.s==429)$("#lerr").textContent="تلاش بیش از حد. کمی بعد دوباره امتحان کنید.";
+  else $("#lerr").textContent="کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.";
+ }).catch(function(){$("#lerr").textContent="اتصال به سرور برقرار نشد."});
 }
 function tab(n){
- $$(".view").forEach(function(v){v.classList.toggle("on",v.id=="v-"+n)});
- $$("nav [data-tab]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab==n)});
- window.scrollTo(0,0);
-}
-$("#fresh").innerHTML=[D[3],D[7]].map(row).join("");
-["video","audio","book"].forEach(draw);
-var tm=null,pr=0,cur=null;
-function setPlay(on){
- $("#mp").textContent=on?"❚❚":"▶";clearInterval(tm);
- if(on)tm=setInterval(function(){pr=(pr+1)%101;$("#mb").style.width=pr+"%"},300);
-}
-var vtm=null,vpr=0;
-function vplay(on){
- $("#vp").textContent=on?"❚❚":"▶";clearInterval(vtm);
- if(on)vtm=setInterval(function(){vpr=(vpr+1)%101;$("#vb").style.width=vpr+"%"},300);
-}
-var BT=["این یک متن نمونه برای نمایش صفحه‌ی خواندن است. در نسخه‌ی واقعی، متن کتاب از فایل‌های کانال شما خوانده می‌شود.","اندازه‌ی نوشته را با دکمه‌های بالا تغییر دهید تا ببینید خواندن روی گوشی چطور می‌شود.","فاصله‌ی خطوط، رنگ پس‌زمینه و حالت شب هم همین‌جا قابل تنظیم خواهد بود."];
-var fs=19;
-function open(id){
- var x=D.filter(function(d){return d.id==id})[0];
- if(x.k=="video"){$("#vt").textContent=x.t;vpr=0;$("#vb").style.width="0";vplay(false);$("#s-video").classList.add("on")}
- else if(x.k=="audio"){cur=x;$("#mt").textContent=x.t;$("#mini").classList.add("on");pr=0;setPlay(true)}
- else{$("#bt").textContent=x.t;$("#txt").innerHTML=BT.map(function(t){return "<p>"+t+"</p>"}).join("");$("#s-book").classList.add("on")}
+ ["home","acc"].forEach(function(v){$("#v-"+v).classList.toggle("on",v==n)});
+ Array.prototype.forEach.call(document.querySelectorAll("nav [data-tab]"),function(b){b.setAttribute("aria-selected",b.dataset.tab==n)});
+ if(n=="acc")drawAcc();
 }
 document.addEventListener("click",function(e){
  var t=e.target.closest("button");if(!t)return;
  if(t.dataset.tab)tab(t.dataset.tab);
- else if(t.dataset.go){["video","audio","book"].forEach(function(k){filt[k]=t.dataset.go;draw(k)});tab("video")}
- else if(t.dataset.open)open(t.dataset.open);
- else if(t.dataset.f!==undefined){filt[t.dataset.k]=t.dataset.f;draw(t.dataset.k)}
- else if(t.hasAttribute("data-close")){$$(".sheet").forEach(function(s){s.classList.remove("on")});vplay(false)}
- else if(t.id=="mp")setPlay($("#mp").textContent=="▶");
- else if(t.id=="vp")vplay($("#vp").textContent=="▶");
- else if(t.id=="fp"||t.id=="fm"){fs=Math.max(15,Math.min(30,fs+(t.id=="fp"?2:-2)));$("#txt").style.fontSize=fs+"px"}
+ else if(t.dataset.slug)openPanel(t.dataset.slug);
+ else if(t.dataset.n!==undefined)openItem(window._items[+t.dataset.n]);
+ else if(t.dataset.close){$("#"+t.dataset.close).classList.remove("on");if(t.dataset.close=="s-view")$("#vw-b").innerHTML=""}
+ else if(t.hasAttribute("data-retry"))loadPanels();
+ else if(t.id=="login")login();
+ else if(t.id=="out"){tok="";try{localStorage.removeItem("jt")}catch(x){}drawAcc();loadPanels()}
 });
+loadPanels();
 </script>
 </body>
 </html>
