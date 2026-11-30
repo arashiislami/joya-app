@@ -8,15 +8,15 @@
 :root{--bg:#EEF2F6;--surf:#fff;--ink:#18233A;--mut:#5B6780;--acc:#1F7A7A;--acc-ink:#fff;--gold:#B98A2C;--line:#D9E0EA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--surf:#18233A;--ink:#EAF0F8;--mut:#9AA8C0;--acc:#4FB3B0;--acc-ink:#0F1726;--gold:#E0B85A;--line:#2A3752;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Tahoma,sans-serif;-webkit-touch-callout:none}
 .app{max-width:440px;margin:0 auto;min-height:100vh;padding:0 18px 100px}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
 header b{font-size:22px}
-.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.tag{font-size:12px;color:var(--mut)}
 h1{font-size:24px;line-height:1.5;margin:16px 0 8px}
 h2{font-size:16px;color:var(--mut);margin:22px 0 8px}
 .view{display:none}.view.on{display:block}
-.row{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;cursor:pointer}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:start;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;cursor:pointer}
 .thumb{flex:none;width:52px;height:52px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:22px}
 .thumb.l{background:var(--line);color:var(--mut)}
 .row b{display:block;font-weight:600;line-height:1.5}
@@ -35,7 +35,7 @@ nav button[aria-selected="true"]{color:var(--acc);font-weight:600}
 .sheet.on{display:block}
 .sheet .in{max-width:440px;margin:0 auto}
 .x{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:2px 14px;cursor:pointer}
-video,audio,img{width:100%;border-radius:12px;margin:14px 0;background:#0b1220}
+video,audio,img{width:100%;border-radius:12px;margin:14px 0;background:#0b1220;-webkit-user-select:none;user-select:none}
 audio{background:none}
 a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -43,105 +43,122 @@ a{color:var(--acc)}
 </head>
 <body>
 <div class="app">
-<header><b>joyaeft</b><span class="tag">نسخه‌ی آزمایشی</span></header>
-<section class="view on" id="v-home"><h1>محتوا</h1><div id="plist"></div></section>
-<section class="view" id="v-acc"><h1>حساب</h1><div id="acc"></div></section>
+<header><b>joyaeft</b><span><span class="tag" data-i="beta"></span> <button class="chip" id="lang"></button></span></header>
+<section class="view on" id="v-home"><h1 data-i="content"></h1><div id="plist"></div></section>
+<section class="view" id="v-acc"><h1 data-i="account"></h1><div id="acc"></div></section>
 </div>
 <nav><div role="tablist">
-<button role="tab" data-tab="home" aria-selected="true"><span>▤</span>محتوا</button>
-<button role="tab" data-tab="acc" aria-selected="false"><span>●</span>حساب</button>
+<button role="tab" data-tab="home" aria-selected="true"><span>▤</span><i data-i="content" style="font-style:normal"></i></button>
+<button role="tab" data-tab="acc" aria-selected="false"><span>●</span><i data-i="account" style="font-style:normal"></i></button>
 </div></nav>
-<div class="sheet" id="s-items"><div class="in"><button class="x" data-close="s-items">بستن</button><h1 id="it-t"></h1><div id="it-l"></div></div></div>
-<div class="sheet" id="s-view"><div class="in"><button class="x" data-close="s-view">بستن</button><h1 id="vw-t"></h1><div id="vw-b"></div></div></div>
+<div class="sheet" id="s-items"><div class="in"><button class="x" data-close data-i="close"></button><h1 id="it-t"></h1><div id="it-l"></div></div></div>
+<div class="sheet" id="s-view"><div class="in"><button class="x" data-close data-i="close"></button><h1 id="vw-t"></h1><div id="vw-b"></div></div></div>
 <script>
-var API="https://web-production-bf98e4f2.up.railway.app/api";
-var BOT="https://t.me/joyaEFT_bot";
+var ORIGIN="https://web-production-bf98e4f2.up.railway.app",API=ORIGIN+"/api",BOT="https://t.me/joyaEFT_bot";
+var S={fa:{beta:"نسخه‌ی آزمایشی",content:"محتوا",account:"حساب",close:"بستن",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"خریداری‌شده",needLogin:"برای این بخش باید وارد شوید. از بخش «حساب» با کد ورود وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"این نوع فایل (کتاب و PDF) فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال برای شما",out:"خروج",help:"محتوای رایگان بدون ورود دیده می‌شود. برای بخش‌های پولی که خریده‌اید وارد شوید:<br>۱. در ربات تلگرام دستور /appcode را بفرستید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",lbl:"EN",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"ویژه",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
+en:{beta:"Preview",content:"Content",account:"Account",close:"Close",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Purchased",needLogin:"Please log in to open this section. Use a login code from the Account tab.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active for you",out:"Log out",help:"Free content needs no login. To open paid sections you bought:<br>1. Send /appcode to the Telegram bot.<br>2. Enter the 6-digit code here.",login:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",lbl:"فا",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Premium",podcast:"Podcast",practice:"Practice",extra:"More"}}};
+var lang="fa";try{lang=localStorage.getItem("jl")||"fa"}catch(e){}
+function t(k){return S[lang][k]}
 var tok="";try{tok=localStorage.getItem("jt")||""}catch(e){}
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function api(path,opt){
  opt=opt||{};opt.headers=Object.assign({},tok?{Authorization:"Bearer "+tok}:{},opt.headers||{});
- return fetch(API+path,opt).then(function(r){return r.json().catch(function(){return null}).then(function(j){return{s:r.status,j:j}})});
+ return fetch(API+path+(path.indexOf("?")<0?"?":"&")+"lang="+lang,opt).then(function(r){return r.json().catch(function(){return null}).then(function(j){return{s:r.status,j:j}})});
 }
-function fileUrl(id){return API+"/items/"+id+"/file"+(tok?"?t="+encodeURIComponent(tok):"")}
-var GN={intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"ویژه",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"};
 var GO=["intro","free","path","special","vip","podcast","practice","extra"];
 var KI={video:"▶",audio:"♪",voice:"♪",pdf:"▤",document:"▤",photo:"▣",link:"↗",text:"≡"};
 var panels=[];
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang=="fa"?"rtl":"ltr";
+ Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=t(e.dataset.i)});
+ $("#lang").textContent=t("lbl");
+}
 function loadPanels(){
- $("#plist").innerHTML='<p class="m">در حال بارگذاری…</p>';
+ $("#plist").innerHTML='<p class="m">'+t("load")+'</p>';
  api("/panels").then(function(r){
   if(r.s!=200||!r.j)throw 0;
   panels=r.j.panels;var h="";
   GO.forEach(function(g){
    var ps=panels.filter(function(p){return p.group==g});
    if(!ps.length)return;
-   h+="<h2>"+(GN[g]||g)+"</h2>";
+   h+="<h2>"+(t("g")[g]||g)+"</h2>";
    ps.forEach(function(p){
-    h+='<button class="row" data-slug="'+esc(p.slug)+'"><div class="thumb'+(p.locked?" l":"")+'">'+(p.locked?"🔒":"▤")+'</div><div><b>'+esc(p.title)+'</b><small>'+p.count+' مورد · '+(p.paid?(p.locked?"پولی":"خریداری‌شده"):"رایگان")+'</small></div></button>';
+    h+='<button class="row" data-slug="'+esc(p.slug)+'"><div class="thumb'+(p.locked?" l":"")+'">'+(p.locked?"🔒":"▤")+'</div><div><b>'+esc(p.title)+'</b><small>'+p.count+' '+t("cnt")+' · '+(p.paid?(p.locked?t("paid"):t("bought")):t("free"))+'</small></div></button>';
    });
   });
-  $("#plist").innerHTML=h||'<p class="m">فعلاً محتوایی نیست.</p>';
+  $("#plist").innerHTML=h||'<p class="m">'+t("none")+'</p>';
  }).catch(function(){
-  $("#plist").innerHTML='<div class="msg">اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.</div><button class="chip" data-retry>تلاش دوباره</button>';
+  $("#plist").innerHTML='<div class="msg">'+t("net")+'</div><button class="chip" data-retry>'+t("retry")+'</button>';
  });
 }
-function botBtn(){return '<p><a href="'+BOT+'" target="_blank" rel="noopener">باز کردن ربات تلگرام</a></p>'}
+function botBtn(){return '<p><a href="'+BOT+'" target="_blank" rel="noopener">'+t("bot")+'</a></p>'}
+function openSheet(id){$("#"+id).classList.add("on");history.pushState({s:id},"")}
+function closeTop(){
+ if($("#s-view").classList.contains("on")){$("#s-view").classList.remove("on");$("#vw-b").innerHTML="";return}
+ $("#s-items").classList.remove("on");
+}
+window.addEventListener("popstate",closeTop);
 function openPanel(slug){
  var p=panels.filter(function(x){return x.slug==slug})[0];if(!p)return;
- $("#it-t").textContent=p.title;$("#it-l").innerHTML='<p class="m">در حال بارگذاری…</p>';
- $("#s-items").classList.add("on");
+ $("#it-t").textContent=p.title;$("#it-l").innerHTML='<p class="m">'+t("load")+'</p>';
+ openSheet("s-items");
  api("/panels/"+encodeURIComponent(slug)+"/items").then(function(r){
-  if(r.s==401){$("#it-l").innerHTML='<div class="msg">برای این بخش باید وارد شوید.<br>از بخش «حساب» با کد ورود وارد شوید.</div>';return}
-  if(r.s==403){$("#it-l").innerHTML='<div class="msg">این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.</div>'+botBtn();return}
+  if(r.s==401){$("#it-l").innerHTML='<div class="msg">'+t("needLogin")+'</div>';return}
+  if(r.s==403){$("#it-l").innerHTML='<div class="msg">'+t("needBuy")+'</div>'+botBtn();return}
   if(r.s!=200||!r.j)throw 0;
-  var its=r.j.items;
-  window._items=its;
-  $("#it-l").innerHTML=its.length?its.map(function(i,n){
-   return '<button class="row" data-n="'+n+'"><div class="thumb">'+(KI[i.kind]||"≡")+'</div><div><b>'+esc(i.title||"بدون عنوان")+'</b></div></button>';
-  }).join(""):'<p class="m">این بخش هنوز محتوایی ندارد.</p>';
- }).catch(function(){$("#it-l").innerHTML='<div class="msg">اتصال به سرور برقرار نشد.</div>'});
+  window._items=r.j.items;
+  $("#it-l").innerHTML=r.j.items.length?r.j.items.map(function(i,n){
+   return '<button class="row" data-n="'+n+'"><div class="thumb">'+(KI[i.kind]||"≡")+'</div><div><b>'+esc(i.title||t("noTitle"))+'</b></div></button>';
+  }).join(""):'<p class="m">'+t("none")+'</p>';
+ }).catch(function(){$("#it-l").innerHTML='<div class="msg">'+t("net")+'</div>'});
 }
-function show(title,html){$("#vw-t").textContent=title;$("#vw-b").innerHTML=html;$("#s-view").classList.add("on")}
+function show(title,html){$("#vw-t").textContent=title;$("#vw-b").innerHTML=html;if(!$("#s-view").classList.contains("on"))openSheet("s-view")}
+function msg(title,k,bot){show(title,'<div class="msg">'+t(k)+'</div>'+(bot?botBtn():""))}
 function openItem(i){
  var body=i.body?'<p>'+esc(i.body).replace(/\n/g,"<br>")+'</p>':"";
  if(!i.hasFile||i.kind=="text"||i.kind=="link"){
   var l=i.url?'<p><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.url)+'</a></p>':"";
-  show(i.title,body+l||'<p class="m">این مورد فایلی ندارد.</p>');return;
+  show(i.title,(body+l)||'<p class="m">'+t("noFile")+'</p>');return;
  }
- show(i.title,'<p class="m">در حال آماده‌سازی…</p>');
- var u=fileUrl(i.id);
- fetch(u,{headers:{Range:"bytes=0-0"}}).then(function(r){
-  if(r.status==413){show(i.title,'<div class="msg">این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.</div>'+botBtn());return}
-  if(r.status==401||r.status==403){show(i.title,'<div class="msg">برای دیدن این مورد باید وارد شوید و بخش را خریده باشید.</div>'+botBtn());return}
-  if(r.status!=200&&r.status!=206){show(i.title,'<div class="msg">فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.</div>');return}
-  var k=i.kind,h;
-  if(k=="video")h='<video controls playsinline preload="metadata" src="'+esc(u)+'"></video>';
-  else if(k=="audio"||k=="voice")h='<audio controls preload="metadata" src="'+esc(u)+'"></audio>';
-  else if(k=="photo")h='<img alt="" src="'+esc(u)+'">';
-  else h='<p><a href="'+esc(u)+'" target="_blank" rel="noopener">باز کردن یا دانلود فایل</a></p>';
-  show(i.title,h+body);
- }).catch(function(){show(i.title,'<div class="msg">اتصال به سرور برقرار نشد.</div>')});
+ if(i.kind=="pdf"||i.kind=="document"){msg(i.title,"noPdf",false);return}
+ show(i.title,'<p class="m">'+t("prep")+'</p>');
+ api("/items/"+i.id+"/ticket",{method:"POST"}).then(function(r){
+  if(r.s==401){msg(i.title,"needLogin",false);return}
+  if(r.s==403){msg(i.title,"needBuy",true);return}
+  if(r.s!=200||!r.j||!r.j.url){msg(i.title,"gone",false);return}
+  var u=ORIGIN+r.j.url;
+  return fetch(u,{headers:{Range:"bytes=0-0"}}).then(function(x){
+   if(x.status==413){msg(i.title,"big",true);return}
+   if(x.status!=200&&x.status!=206){msg(i.title,"gone",false);return}
+   var k=i.kind,h;
+   if(k=="video")h='<video controls controlsList="nodownload noremoteplayback" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false" src="'+esc(u)+'"></video>';
+   else if(k=="audio"||k=="voice")h='<audio controls controlsList="nodownload noremoteplayback" preload="metadata" oncontextmenu="return false" src="'+esc(u)+'"></audio>';
+   else if(k=="photo")h='<img alt="" draggable="false" oncontextmenu="return false" src="'+esc(u)+'">';
+   else{msg(i.title,"noPdf",false);return}
+   show(i.title,h+body);
+  });
+ }).catch(function(){msg(i.title,"net",false)});
 }
 function drawAcc(){
  if(tok){
-  $("#acc").innerHTML='<p class="m">در حال بارگذاری…</p>';
+  $("#acc").innerHTML='<p class="m">'+t("load")+'</p>';
   api("/me").then(function(r){
    if(r.s!=200){tok="";try{localStorage.removeItem("jt")}catch(e){}drawAcc();return}
-   $("#acc").innerHTML='<div class="msg">وارد شده‌اید'+(r.j.name?": "+esc(r.j.name):"")+'.<br>بخش‌های پولی فعال برای شما: '+r.j.panels.length+'</div><button class="btn" id="out">خروج</button>';
-  }).catch(function(){$("#acc").innerHTML='<div class="msg">اتصال به سرور برقرار نشد.</div>'});
+   $("#acc").innerHTML='<div class="msg">'+t("in")+(r.j.name?": "+esc(r.j.name):"")+'.<br>'+t("paidN")+': '+r.j.panels.length+'</div><button class="btn" id="out">'+t("out")+'</button>';
+  }).catch(function(){$("#acc").innerHTML='<div class="msg">'+t("net")+'</div>'});
   return;
  }
- $("#acc").innerHTML='<div class="msg">محتوای رایگان بدون ورود دیده می‌شود. برای بخش‌های پولی که خریده‌اید وارد شوید:<br>۱. در ربات تلگرام دستور /appcode را بفرستید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.</div>'+botBtn()+'<input id="code" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="off"><button class="btn" id="login">ورود</button><p class="m" id="lerr"></p>';
+ $("#acc").innerHTML='<div class="msg">'+t("help")+'</div>'+botBtn()+'<input id="code" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="off" dir="ltr"><button class="btn" id="login">'+t("login")+'</button><p class="m" id="lerr"></p>';
 }
 function login(){
  var c=$("#code").value.trim();if(c.length!=6)return;
  $("#lerr").textContent="";
  api("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:c})}).then(function(r){
-  if(r.s==200&&r.j&&r.j.token){tok=r.j.token;try{localStorage.setItem("jt",tok)}catch(e){}loadPanels();tab("home")}
-  else if(r.s==429)$("#lerr").textContent="تلاش بیش از حد. کمی بعد دوباره امتحان کنید.";
-  else $("#lerr").textContent="کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.";
- }).catch(function(){$("#lerr").textContent="اتصال به سرور برقرار نشد."});
+  if(r.s==200&&r.j&&r.j.token){tok=r.j.token;try{localStorage.setItem("jt",tok)}catch(e){}drawAcc();loadPanels();tab("home")}
+  else if(r.s==429)$("#lerr").textContent=t("many");
+  else $("#lerr").textContent=t("bad");
+ }).catch(function(){$("#lerr").textContent=t("net")});
 }
 function tab(n){
  ["home","acc"].forEach(function(v){$("#v-"+v).classList.toggle("on",v==n)});
@@ -149,16 +166,18 @@ function tab(n){
  if(n=="acc")drawAcc();
 }
 document.addEventListener("click",function(e){
- var t=e.target.closest("button");if(!t)return;
- if(t.dataset.tab)tab(t.dataset.tab);
- else if(t.dataset.slug)openPanel(t.dataset.slug);
- else if(t.dataset.n!==undefined)openItem(window._items[+t.dataset.n]);
- else if(t.dataset.close){$("#"+t.dataset.close).classList.remove("on");if(t.dataset.close=="s-view")$("#vw-b").innerHTML=""}
- else if(t.hasAttribute("data-retry"))loadPanels();
- else if(t.id=="login")login();
- else if(t.id=="out"){tok="";try{localStorage.removeItem("jt")}catch(x){}drawAcc();loadPanels()}
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tab)tab(b.dataset.tab);
+ else if(b.dataset.slug)openPanel(b.dataset.slug);
+ else if(b.dataset.n!==undefined)openItem(window._items[+b.dataset.n]);
+ else if(b.hasAttribute("data-close"))history.back();
+ else if(b.hasAttribute("data-retry"))loadPanels();
+ else if(b.id=="lang"){lang=lang=="fa"?"en":"fa";try{localStorage.setItem("jl",lang)}catch(x){}applyLang();loadPanels();if($("#v-acc").classList.contains("on"))drawAcc()}
+ else if(b.id=="login")login();
+ else if(b.id=="out"){tok="";try{localStorage.removeItem("jt")}catch(x){}drawAcc();loadPanels()}
 });
-loadPanels();
+document.addEventListener("contextmenu",function(e){e.preventDefault()});
+applyLang();loadPanels();
 </script>
 </body>
 </html>
