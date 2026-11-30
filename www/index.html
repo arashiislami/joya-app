@@ -138,7 +138,7 @@ function login(){
  var c=$("#code").value.trim();if(c.length!=6)return;
  $("#lerr").textContent="";
  api("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:c})}).then(function(r){
-  if(r.s==200&&r.j&&r.j.token){tok=r.j.token;try{localStorage.setItem("jt",tok)}catch(e){}drawAcc();loadPanels()}
+  if(r.s==200&&r.j&&r.j.token){tok=r.j.token;try{localStorage.setItem("jt",tok)}catch(e){}loadPanels();tab("home")}
   else if(r.s==429)$("#lerr").textContent="تلاش بیش از حد. کمی بعد دوباره امتحان کنید.";
   else $("#lerr").textContent="کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.";
  }).catch(function(){$("#lerr").textContent="اتصال به سرور برقرار نشد."});
