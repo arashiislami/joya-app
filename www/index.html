@@ -268,13 +268,14 @@ function openPanel(slug){
 }
 function showV(title,html){$("#vw-t").textContent=title;$("#vw-b").innerHTML=html;if(!on("s-view")){setOn("s-view",true);push()}}
 function msg(title,k,bot){showV(title,'<div class="msg">'+t(k)+'</div>'+(bot?botBtn():""))}
+function plain(s){return String(s||"").replace(/<[^>]*>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,"&")}
 function openItem(i){
- var body=i.body?'<p>'+esc(i.body).replace(/\n/g,"<br>")+'</p>':"";
+ var body=i.body?'<p>'+esc(plain(i.body)).replace(/\n/g,"<br>")+'</p>':"";
  if(!i.hasFile||i.kind=="text"||i.kind=="link"){
   var l=i.url?'<p><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.url)+'</a></p>':"";
   showV(i.title,(body+l)||'<p class="m">'+t("noFile")+'</p>');return;
  }
- if(i.kind=="pdf"||i.kind=="document"){msg(i.title,"noPdf",false);return}
+ if(i.kind=="pdf"||i.kind=="document"){showV(i.title,body+'<div class="msg">'+t("noPdf")+'</div>');return}
  showV(i.title,'<p class="m">'+t("prep")+'</p>');
  api("/items/"+i.id+"/ticket",{method:"POST"}).then(function(r){
   if(r.s==401){msg(i.title,"needLogin",false);return}
