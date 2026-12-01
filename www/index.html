@@ -3,60 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1C36">
 <title>joyaeft</title>
 <style>
-:root{--bg:#EEF2F6;--surf:#fff;--ink:#18233A;--mut:#5B6780;--acc:#1F7A7A;--acc-ink:#fff;--gold:#B98A2C;--line:#D9E0EA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--surf:#18233A;--ink:#EAF0F8;--mut:#9AA8C0;--acc:#4FB3B0;--acc-ink:#0F1726;--gold:#E0B85A;--line:#2A3752;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Tahoma,sans-serif;-webkit-touch-callout:none}
-.app{max-width:440px;margin:0 auto;min-height:100vh;padding:0 18px 100px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
-header b{font-size:22px}
-.tag{font-size:12px;color:var(--mut)}
-h1{font-size:24px;line-height:1.5;margin:16px 0 8px}
-h2{font-size:16px;color:var(--mut);margin:22px 0 8px}
+:root{--bg:#0B1C36;--bg2:#1C3453;--card:#122A4D;--card2:#183560;--ink:#F3EEE1;--mut:#9FB0C8;--gold:#D8B35F;--gold2:#BF984D;--on:#0B1C36;--line:rgba(216,179,95,.2);--shadow:0 8px 24px rgba(0,0,0,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root{--bg:#F6F3EC;--bg2:#E8E1D0;--card:#FFFFFF;--card2:#FBF8F1;--ink:#0B1C36;--mut:#5A6A82;--gold:#A87D2A;--gold2:#BF984D;--on:#0B1C36;--line:rgba(11,28,54,.1);--shadow:0 6px 18px rgba(11,28,54,.08)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:400 16px/1.75 Tahoma,sans-serif;-webkit-touch-callout:none;background:var(--bg) radial-gradient(120% 60% at 85% -8%,var(--bg2) 0%,transparent 62%) no-repeat}
+.app{max-width:440px;margin:0 auto;min-height:100vh;padding:0 18px 110px}
+.top{display:flex;align-items:center;gap:12px;padding:18px 0 4px}
+.top img{width:46px;height:46px;border-radius:50%;box-shadow:var(--shadow)}
+.top b{font-size:20px;letter-spacing:.3px;flex:1}
+.chip{font:inherit;font-size:13px;color:var(--gold);background:transparent;border:1px solid var(--line);border-radius:99px;padding:3px 14px;cursor:pointer}
+.hello{margin:20px 0 6px;font-size:26px;line-height:1.5;font-weight:700}
+.sub{margin:0 0 6px;color:var(--mut)}
 .view{display:none}.view.on{display:block}
-.row{display:flex;gap:12px;align-items:center;width:100%;text-align:start;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;cursor:pointer}
-.thumb{flex:none;width:52px;height:52px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:22px}
-.thumb.l{background:var(--line);color:var(--mut)}
-.row b{display:block;font-weight:600;line-height:1.5}
-.row small{color:var(--mut)}
-.chip{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:4px 16px;cursor:pointer}
-.btn{font:inherit;width:100%;background:var(--acc);color:var(--acc-ink);border:0;border-radius:12px;padding:12px;cursor:pointer;font-size:16px}
-input{font:inherit;width:100%;text-align:center;letter-spacing:6px;font-size:22px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);margin:10px 0}
+.sec{display:flex;align-items:center;gap:10px;margin:24px 0 10px;font-size:14px;font-weight:600;color:var(--gold);letter-spacing:.4px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;color:inherit;background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:11px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s;animation:up .45s both}
+.card:active{transform:scale(.975)}
+.card:nth-child(2){animation-delay:.04s}.card:nth-child(3){animation-delay:.08s}.card:nth-child(4){animation-delay:.12s}.card:nth-child(5){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bd{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:22px;color:var(--on);background:linear-gradient(145deg,var(--gold),var(--gold2))}
+.bd.lk{background:transparent;color:var(--mut);border:1px dashed var(--line)}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-weight:600;line-height:1.5}
+.tx small{color:var(--mut)}
+.chev::before{content:"‹";font-size:26px;color:var(--gold);opacity:.8}
+[dir=ltr] .chev::before{content:"›"}
+.btn{font:inherit;width:100%;color:var(--on);background:linear-gradient(145deg,var(--gold),var(--gold2));border:0;border-radius:16px;padding:13px;cursor:pointer;font-size:16px;font-weight:700;box-shadow:var(--shadow)}
+.btn:active{transform:scale(.98)}
+input{font:inherit;width:100%;text-align:center;letter-spacing:8px;font-size:24px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);margin:12px 0}
 .m{color:var(--mut)}
-.msg{background:var(--surf);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:14px 0}
-nav{position:fixed;inset:auto 0 0 0;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav div{max-width:440px;margin:0 auto;display:flex}
-nav button{flex:1;font:inherit;font-size:12px;color:var(--mut);background:none;border:0;padding:8px 0 6px;cursor:pointer}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.who{display:flex;align-items:center;gap:14px}
+.who img{width:56px;height:56px;border-radius:50%}
+a{color:var(--gold)}
+nav{position:fixed;inset:auto 0 0 0;z-index:5;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:412px;margin:0 auto;display:flex;gap:6px;padding:6px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+nav button{flex:1;font:inherit;font-size:12px;color:var(--mut);background:none;border:0;border-radius:16px;padding:7px 0 5px;cursor:pointer}
 nav button span{display:block;font-size:20px;line-height:1.2}
-nav button[aria-selected="true"]{color:var(--acc);font-weight:600}
-.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 30px}
-.sheet.on{display:block}
+nav button[aria-selected="true"]{color:var(--on);background:linear-gradient(145deg,var(--gold),var(--gold2));font-weight:700}
+.sheet{position:fixed;inset:0;background:var(--bg) radial-gradient(120% 50% at 85% -8%,var(--bg2) 0%,transparent 62%) no-repeat;z-index:10;display:none;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 30px}
+.sheet.on{display:block;animation:up .25s both}
 .sheet .in{max-width:440px;margin:0 auto}
-.x{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:2px 14px;cursor:pointer}
-video,audio,img{width:100%;border-radius:12px;margin:14px 0;background:#0b1220;-webkit-user-select:none;user-select:none}
-audio{background:none}
-a{color:var(--acc)}
+.bar2{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.bar2 h1{font-size:20px;line-height:1.5;margin:0;flex:1}
+.x{flex:none;width:40px;height:40px;border-radius:50%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);cursor:pointer}
+video,audio,img.ph{width:100%;border-radius:18px;margin:14px 0;background:#050d1a;box-shadow:var(--shadow);-webkit-user-select:none;user-select:none}
+audio{background:none;box-shadow:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><b>joyaeft</b><span><span class="tag" data-i="beta"></span> <button class="chip" id="lang"></button></span></header>
-<section class="view on" id="v-home"><h1 data-i="content"></h1><div id="plist"></div></section>
-<section class="view" id="v-acc"><h1 data-i="account"></h1><div id="acc"></div></section>
+<div class="top"><img src="logo.png" alt=""><b>joyaeft</b><button class="chip" id="lang"></button></div>
+<section class="view on" id="v-home"><p class="hello" data-i="hello"></p><p class="sub" data-i="sub"></p><div id="plist"></div></section>
+<section class="view" id="v-acc"><p class="hello" data-i="account"></p><div id="acc"></div></section>
 </div>
 <nav><div role="tablist">
-<button role="tab" data-tab="home" aria-selected="true"><span>▤</span><i data-i="content" style="font-style:normal"></i></button>
-<button role="tab" data-tab="acc" aria-selected="false"><span>●</span><i data-i="account" style="font-style:normal"></i></button>
+<button role="tab" data-tab="home" aria-selected="true"><span>◈</span><i data-i="content" style="font-style:normal"></i></button>
+<button role="tab" data-tab="acc" aria-selected="false"><span>◉</span><i data-i="account" style="font-style:normal"></i></button>
 </div></nav>
-<div class="sheet" id="s-items"><div class="in"><button class="x" data-close data-i="close"></button><h1 id="it-t"></h1><div id="it-l"></div></div></div>
-<div class="sheet" id="s-view"><div class="in"><button class="x" data-close data-i="close"></button><h1 id="vw-t"></h1><div id="vw-b"></div></div></div>
+<div class="sheet" id="s-items"><div class="in"><div class="bar2"><button class="x" data-close aria-label="close">✕</button><h1 id="it-t"></h1></div><div id="it-l"></div></div></div>
+<div class="sheet" id="s-view"><div class="in"><div class="bar2"><button class="x" data-close aria-label="close">✕</button><h1 id="vw-t"></h1></div><div id="vw-b"></div></div></div>
 <script>
 var ORIGIN="https://web-production-bf98e4f2.up.railway.app",API=ORIGIN+"/api",BOT="https://t.me/joyaEFT_bot";
-var S={fa:{beta:"نسخه‌ی آزمایشی",content:"محتوا",account:"حساب",close:"بستن",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"خریداری‌شده",needLogin:"برای این بخش باید وارد شوید. از بخش «حساب» با کد ورود وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"این نوع فایل (کتاب و PDF) فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال برای شما",out:"خروج",help:"محتوای رایگان بدون ورود دیده می‌شود. برای بخش‌های پولی که خریده‌اید وارد شوید:<br>۱. در ربات تلگرام دستور /appcode را بفرستید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",lbl:"EN",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"ویژه",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
-en:{beta:"Preview",content:"Content",account:"Account",close:"Close",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Purchased",needLogin:"Please log in to open this section. Use a login code from the Account tab.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active for you",out:"Log out",help:"Free content needs no login. To open paid sections you bought:<br>1. Send /appcode to the Telegram bot.<br>2. Enter the 6-digit code here.",login:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",lbl:"فا",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Premium",podcast:"Podcast",practice:"Practice",extra:"More"}}};
+var S={fa:{hello:"سلام، خوش آمدی",sub:"از هر بخشی که دوست داری شروع کن.",content:"محتوا",account:"حساب",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"فعال",needLogin:"برای این بخش باید وارد شوید. از بخش «حساب» با کد ورود وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"این نوع فایل (کتاب و PDF) فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال",out:"خروج",help:"محتوای رایگان بدون ورود دیده می‌شود. برای بخش‌های پولی که خریده‌اید وارد شوید:<br>۱. در ربات تلگرام دستور /appcode را بفرستید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",lbl:"EN",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"ویژه",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
+en:{hello:"Hello, welcome",sub:"Start anywhere you like.",content:"Content",account:"Account",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Active",needLogin:"Please log in to open this section. Use a login code from the Account tab.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active",out:"Log out",help:"Free content needs no login. To open paid sections you bought:<br>1. Send /appcode to the Telegram bot.<br>2. Enter the 6-digit code here.",login:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",lbl:"فا",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Premium",podcast:"Podcast",practice:"Practice",extra:"More"}}};
 var lang="fa";try{lang=localStorage.getItem("jl")||"fa"}catch(e){}
 function t(k){return S[lang][k]}
 var tok="";try{tok=localStorage.getItem("jt")||""}catch(e){}
@@ -74,6 +89,9 @@ function applyLang(){
  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=t(e.dataset.i)});
  $("#lang").textContent=t("lbl");
 }
+function card(attr,badge,lk,title,small){
+ return '<button class="card" '+attr+'><span class="bd'+(lk?" lk":"")+'">'+badge+'</span><span class="tx"><b>'+esc(title)+'</b>'+(small?'<small>'+small+'</small>':'')+'</span><span class="chev"></span></button>';
+}
 function loadPanels(){
  $("#plist").innerHTML='<p class="m">'+t("load")+'</p>';
  api("/panels").then(function(r){
@@ -82,9 +100,9 @@ function loadPanels(){
   GO.forEach(function(g){
    var ps=panels.filter(function(p){return p.group==g});
    if(!ps.length)return;
-   h+="<h2>"+(t("g")[g]||g)+"</h2>";
+   h+='<div class="sec">'+(t("g")[g]||g)+'</div>';
    ps.forEach(function(p){
-    h+='<button class="row" data-slug="'+esc(p.slug)+'"><div class="thumb'+(p.locked?" l":"")+'">'+(p.locked?"🔒":"▤")+'</div><div><b>'+esc(p.title)+'</b><small>'+p.count+' '+t("cnt")+' · '+(p.paid?(p.locked?t("paid"):t("bought")):t("free"))+'</small></div></button>';
+    h+=card('data-slug="'+esc(p.slug)+'"',p.locked?"🔒":"◈",p.locked,p.title,p.count+' '+t("cnt")+' · '+(p.paid?(p.locked?t("paid"):t("bought")):t("free")));
    });
   });
   $("#plist").innerHTML=h||'<p class="m">'+t("none")+'</p>';
@@ -109,7 +127,7 @@ function openPanel(slug){
   if(r.s!=200||!r.j)throw 0;
   window._items=r.j.items;
   $("#it-l").innerHTML=r.j.items.length?r.j.items.map(function(i,n){
-   return '<button class="row" data-n="'+n+'"><div class="thumb">'+(KI[i.kind]||"≡")+'</div><div><b>'+esc(i.title||t("noTitle"))+'</b></div></button>';
+   return card('data-n="'+n+'"',KI[i.kind]||"≡",false,i.title||t("noTitle"),"");
   }).join(""):'<p class="m">'+t("none")+'</p>';
  }).catch(function(){$("#it-l").innerHTML='<div class="msg">'+t("net")+'</div>'});
 }
@@ -134,7 +152,7 @@ function openItem(i){
    var k=i.kind,h;
    if(k=="video")h='<video controls controlsList="nodownload noremoteplayback" disablepictureinpicture playsinline preload="metadata" oncontextmenu="return false" src="'+esc(u)+'"></video>';
    else if(k=="audio"||k=="voice")h='<audio controls controlsList="nodownload noremoteplayback" preload="metadata" oncontextmenu="return false" src="'+esc(u)+'"></audio>';
-   else if(k=="photo")h='<img alt="" draggable="false" oncontextmenu="return false" src="'+esc(u)+'">';
+   else if(k=="photo")h='<img class="ph" alt="" draggable="false" oncontextmenu="return false" src="'+esc(u)+'">';
    else{msg(i.title,"noPdf",false);return}
    show(i.title,h+body);
   });
@@ -145,7 +163,7 @@ function drawAcc(){
   $("#acc").innerHTML='<p class="m">'+t("load")+'</p>';
   api("/me").then(function(r){
    if(r.s!=200){tok="";try{localStorage.removeItem("jt")}catch(e){}drawAcc();return}
-   $("#acc").innerHTML='<div class="msg">'+t("in")+(r.j.name?": "+esc(r.j.name):"")+'.<br>'+t("paidN")+': '+r.j.panels.length+'</div><button class="btn" id="out">'+t("out")+'</button>';
+   $("#acc").innerHTML='<div class="msg who"><img src="logo.png" alt=""><div><b>'+t("in")+(r.j.name?": "+esc(r.j.name):"")+'</b><br><span class="m">'+t("paidN")+': '+r.j.panels.length+'</span></div></div><button class="btn" id="out">'+t("out")+'</button>';
   }).catch(function(){$("#acc").innerHTML='<div class="msg">'+t("net")+'</div>'});
   return;
  }
