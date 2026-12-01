@@ -94,10 +94,14 @@ video,audio,img.ph{width:100%;border-radius:18px;margin:14px 0;background:#050d1
 .tg{font-style:normal;font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:0 8px}
 .ft{margin-top:30px;text-align:center}.ft button{background:none;border:0;color:var(--mut);font-size:13px;padding:4px 8px;text-decoration:underline}.ft p{margin:6px 0 0;color:var(--mut);font-size:12px}
 .row2 .btn{display:flex;align-items:center;justify-content:center;gap:6px}
+.rdb{display:flex;align-items:center;gap:8px;margin-bottom:8px}.rdb h1{font-size:16px;margin:0;flex:1;line-height:1.4}.rdb .chip{padding:2px 12px}
+.pg{margin:0 auto 10px;text-align:center}.pg canvas{border-radius:6px;box-shadow:var(--shadow);background:#fff}
+#s-read{-webkit-user-select:none;user-select:none}
 a.card{text-decoration:none;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="pdfjs/pdf.min.js"></script>
 </head>
 <body>
 <div class="app">
@@ -113,6 +117,7 @@ a.card{text-decoration:none;color:inherit}
 <div class="scr sheet" id="s-buy"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="by-t"></h1></div><div id="by-b"></div></div></div>
 <div class="scr" id="s-menu" style="background:rgba(0,0,0,.45);padding:0;z-index:40"><aside class="dr" id="dr"></aside></div>
 <div class="scr" id="s-page" style="z-index:35"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="pg-t"></h1></div><div id="pg-b"></div></div></div>
+<div class="scr sheet" id="s-read" style="z-index:13;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 24px"><div class="rdb"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="rd-t"></h1><span class="m" id="rd-n"></span><button class="chip" data-act="zout">−</button><button class="chip" data-act="zin">+</button></div><div id="rd-d"></div><div id="rd-p"></div></div>
 <div class="scr" id="s-login" style="z-index:30"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="lg-t"></h1></div><div id="lg-b"></div></div></div>
 <div class="scr" id="s-welcome" style="z-index:25"><div class="in"><div style="text-align:end"><button class="chip" data-act="lang"></button></div>
  <div class="hero"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="fl" style="top:30px;inset-inline-start:18%"></span><span class="fl" style="top:70px;inset-inline-end:14%;animation-delay:1.5s"></span><span class="fl" style="bottom:36px;inset-inline-start:30%;animation-delay:3s"></span><img src="logo.png" alt=""></div>
@@ -123,8 +128,8 @@ a.card{text-decoration:none;color:inherit}
 </div>
 <script>
 var ORIGIN="https://web-production-bf98e4f2.up.railway.app",API=ORIGIN+"/api",BOT="https://t.me/joyaEFT_bot";
-var S={fa:{tgLogin:"ورود با تلگرام",tgLoginS:"فقط یک لمس در ربات",wait:"منتظر تأیید در ربات… بعد از تأیید به اپ برگردید.",or:"یا با کد ۶ رقمی",expired:"درخواست منقضی شد. دوباره امتحان کنید.",ig1:"اینستاگرام آرش اسلامی",ig2:"اینستاگرام جویا",tg:"تلگرام جویا",yt:"یوتیوب",ph:"تلفن",em:"ایمیل",menu:"منو",theme:"تغییر حالت روز و شب",day:"حالت روز",night:"حالت شب",club:"باشگاه مشتریان",about:"درباره ما",contact:"تماس با ما",support:"پشتیبانی",group:"پیوستن به گروه",pros:"پنل مشاوران",collab:"همکاری با جویا",legal:"قوانین و حریم خصوصی",soonTag:"به‌زودی",soon:"این بخش به‌زودی داخل اپ اضافه می‌شود.",soonBot:"این بخش به‌زودی داخل اپ اضافه می‌شود. فعلاً در ربات تلگرام در دسترس است.",viaBot:"فعلاً از طریق ربات تلگرام در دسترس است.",comm:"ارتباط و همراهی",joinGroup:"پیوستن به گروه",joinGroupD:"عضو گروه گفتگوی جویا شو.",prosD:"رزرو وقت مشاوره با متخصصان.",hello:"سلام",guest:"مهمان",sub:"EFT، تسلط و نت هفتم در یک اپ",w1:"ورود به‌عنوان کاربر",w1s:"برای کسانی که دوره خریده‌اند",w2:"ورود رایگان",w2s:"فقط محتوای رایگان",home:"خانه",lib:"محتوا",buy:"خرید",mine:"دوره‌ها",acc:"حساب",feat:"امکانات",freeSec:"رایگان",paidSec:"دوره‌های ویژه",view:"مشاهده",tintro:"آشنایی",tfree:"رایگان",tpod:"پادکست",tmore:"بیشتر",s1d:"کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی",s2d:"بازپس‌گیری اختیار",s3d:"جست‌وجوی چیزی فراتر از ذهن محدود",sbtn:"مشاهده‌ی محتوا",all:"همه",buyT:"خرید دوره",buyD:"خرید داخل اپ به‌زودی فعال می‌شود. فعلاً خرید از طریق ربات تلگرام انجام می‌شود.",buyNone:"همه‌ی بخش‌های پولی برای شما فعال است.",mineEmpty:"هنوز دوره‌ی فعالی نداری.",mineLogin:"برای دیدن دوره‌هایت وارد شو.",loginT:"ورود کاربر",lang:"زبان",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"فعال",needLogin:"برای این بخش باید وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"کتاب و PDF فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال",out:"خروج",help:"۱. در ربات دکمه‌ی «📱 کد ورود به اپ» را بزنید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",loginBtn:"ورود کاربر",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"کتاب‌ها",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
-en:{tgLogin:"Log in with Telegram",tgLoginS:"One tap in the bot",wait:"Waiting for your confirmation in the bot… return to the app afterwards.",or:"or use the 6-digit code",expired:"The request expired. Please try again.",ig1:"Instagram: Arash Islami",ig2:"Instagram: Joya",tg:"Telegram: Joya",yt:"YouTube",ph:"Phone",em:"Email",menu:"Menu",theme:"Switch day or night mode",day:"Day mode",night:"Night mode",club:"Members club",about:"About us",contact:"Contact us",support:"Support",group:"Join the group",pros:"Advisors panel",collab:"Work with Joya",legal:"Terms and privacy",soonTag:"Soon",soon:"This section will be added to the app soon.",soonBot:"This section will be added to the app soon. For now it is available in the Telegram bot.",viaBot:"For now this is available through the Telegram bot.",comm:"Community",joinGroup:"Join the group",joinGroupD:"Become a member of the Joya discussion group.",prosD:"Book a consultation with specialists.",hello:"Hello",guest:"Guest",sub:"EFT, Mastery and the Seventh Note in one app",w1:"Log in as a member",w1s:"For those who bought a course",w2:"Continue free",w2s:"Free content only",home:"Home",lib:"Library",buy:"Buy",mine:"Courses",acc:"Account",feat:"Explore",freeSec:"Free",paidSec:"Premium courses",view:"Open",tintro:"Intro",tfree:"Free",tpod:"Podcast",tmore:"More",s1d:"Working with inner pain and emotional and bodily experience",s2d:"Taking back your own authority",s3d:"Searching for something beyond the limited mind",sbtn:"Browse content",all:"All",buyT:"Buy a course",buyD:"In-app purchase is coming soon. For now purchases are made through the Telegram bot.",buyNone:"All paid sections are active for you.",mineEmpty:"You have no active course yet.",mineLogin:"Log in to see your courses.",loginT:"Member login",lang:"Language",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Active",needLogin:"Please log in to open this section.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active",out:"Log out",help:"1. In the bot, tap “📱 App login code”.<br>2. Enter the 6-digit code here.",login:"Log in",loginBtn:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Books",podcast:"Podcast",practice:"Practice",extra:"More"}}};
+var S={fa:{rdBook:"درباره‌ی کتاب",tgLogin:"ورود با تلگرام",tgLoginS:"فقط یک لمس در ربات",wait:"منتظر تأیید در ربات… بعد از تأیید به اپ برگردید.",or:"یا با کد ۶ رقمی",expired:"درخواست منقضی شد. دوباره امتحان کنید.",ig1:"اینستاگرام آرش اسلامی",ig2:"اینستاگرام جویا",tg:"تلگرام جویا",yt:"یوتیوب",ph:"تلفن",em:"ایمیل",menu:"منو",theme:"تغییر حالت روز و شب",day:"حالت روز",night:"حالت شب",club:"باشگاه مشتریان",about:"درباره ما",contact:"تماس با ما",support:"پشتیبانی",group:"پیوستن به گروه",pros:"پنل مشاوران",collab:"همکاری با جویا",legal:"قوانین و حریم خصوصی",soonTag:"به‌زودی",soon:"این بخش به‌زودی داخل اپ اضافه می‌شود.",soonBot:"این بخش به‌زودی داخل اپ اضافه می‌شود. فعلاً در ربات تلگرام در دسترس است.",viaBot:"فعلاً از طریق ربات تلگرام در دسترس است.",comm:"ارتباط و همراهی",joinGroup:"پیوستن به گروه",joinGroupD:"عضو گروه گفتگوی جویا شو.",prosD:"رزرو وقت مشاوره با متخصصان.",hello:"سلام",guest:"مهمان",sub:"EFT، تسلط و نت هفتم در یک اپ",w1:"ورود به‌عنوان کاربر",w1s:"برای کسانی که دوره خریده‌اند",w2:"ورود رایگان",w2s:"فقط محتوای رایگان",home:"خانه",lib:"محتوا",buy:"خرید",mine:"دوره‌ها",acc:"حساب",feat:"امکانات",freeSec:"رایگان",paidSec:"دوره‌های ویژه",view:"مشاهده",tintro:"آشنایی",tfree:"رایگان",tpod:"پادکست",tmore:"بیشتر",s1d:"کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی",s2d:"بازپس‌گیری اختیار",s3d:"جست‌وجوی چیزی فراتر از ذهن محدود",sbtn:"مشاهده‌ی محتوا",all:"همه",buyT:"خرید دوره",buyD:"خرید داخل اپ به‌زودی فعال می‌شود. فعلاً خرید از طریق ربات تلگرام انجام می‌شود.",buyNone:"همه‌ی بخش‌های پولی برای شما فعال است.",mineEmpty:"هنوز دوره‌ی فعالی نداری.",mineLogin:"برای دیدن دوره‌هایت وارد شو.",loginT:"ورود کاربر",lang:"زبان",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"فعال",needLogin:"برای این بخش باید وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"کتاب و PDF فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال",out:"خروج",help:"۱. در ربات دکمه‌ی «📱 کد ورود به اپ» را بزنید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",loginBtn:"ورود کاربر",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"کتاب‌ها",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
+en:{rdBook:"About the book",tgLogin:"Log in with Telegram",tgLoginS:"One tap in the bot",wait:"Waiting for your confirmation in the bot… return to the app afterwards.",or:"or use the 6-digit code",expired:"The request expired. Please try again.",ig1:"Instagram: Arash Islami",ig2:"Instagram: Joya",tg:"Telegram: Joya",yt:"YouTube",ph:"Phone",em:"Email",menu:"Menu",theme:"Switch day or night mode",day:"Day mode",night:"Night mode",club:"Members club",about:"About us",contact:"Contact us",support:"Support",group:"Join the group",pros:"Advisors panel",collab:"Work with Joya",legal:"Terms and privacy",soonTag:"Soon",soon:"This section will be added to the app soon.",soonBot:"This section will be added to the app soon. For now it is available in the Telegram bot.",viaBot:"For now this is available through the Telegram bot.",comm:"Community",joinGroup:"Join the group",joinGroupD:"Become a member of the Joya discussion group.",prosD:"Book a consultation with specialists.",hello:"Hello",guest:"Guest",sub:"EFT, Mastery and the Seventh Note in one app",w1:"Log in as a member",w1s:"For those who bought a course",w2:"Continue free",w2s:"Free content only",home:"Home",lib:"Library",buy:"Buy",mine:"Courses",acc:"Account",feat:"Explore",freeSec:"Free",paidSec:"Premium courses",view:"Open",tintro:"Intro",tfree:"Free",tpod:"Podcast",tmore:"More",s1d:"Working with inner pain and emotional and bodily experience",s2d:"Taking back your own authority",s3d:"Searching for something beyond the limited mind",sbtn:"Browse content",all:"All",buyT:"Buy a course",buyD:"In-app purchase is coming soon. For now purchases are made through the Telegram bot.",buyNone:"All paid sections are active for you.",mineEmpty:"You have no active course yet.",mineLogin:"Log in to see your courses.",loginT:"Member login",lang:"Language",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Active",needLogin:"Please log in to open this section.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active",out:"Log out",help:"1. In the bot, tap “📱 App login code”.<br>2. Enter the 6-digit code here.",login:"Log in",loginBtn:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Books",podcast:"Podcast",practice:"Practice",extra:"More"}}};
 var lang="fa",tok="",uname="",panels=null,libF="",curTab="home",carT=null;
 try{lang=localStorage.getItem("jl")||"fa";tok=localStorage.getItem("jt")||"";uname=localStorage.getItem("jn")||""}catch(e){}
 function t(k){return S[lang][k]}
@@ -147,6 +152,7 @@ var CAPA=(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.A
 function push(){if(!CAPA)try{history.pushState({},"")}catch(e){}}
 function closeView(){setOn("s-view",false);$("#vw-b").innerHTML=""}
 function goBack(){
+ if(on("s-read")){closeRead();return true}
  if(on("s-page")){setOn("s-page",false);return true}
  if(on("s-menu")){setOn("s-menu",false);return true}
  if(on("s-view")){closeView();return true}
@@ -268,6 +274,43 @@ function openPanel(slug){
 }
 function showV(title,html){$("#vw-t").textContent=title;$("#vw-b").innerHTML=html;if(!on("s-view")){setOn("s-view",true);push()}}
 function msg(title,k,bot){showV(title,'<div class="msg">'+t(k)+'</div>'+(bot?botBtn():""))}
+var pdfDoc=null,pdfZ=1;
+function closeRead(){setOn("s-read",false);$("#rd-p").innerHTML="";$("#rd-d").innerHTML="";if(pdfDoc){try{pdfDoc.destroy()}catch(e){}pdfDoc=null}}
+function openPdf(i,body){
+ api("/items/"+i.id+"/ticket",{method:"POST"}).then(function(r){
+  if(r.s==401){msg(i.title,"needLogin",false);return}
+  if(r.s==403){msg(i.title,"needBuy",true);return}
+  if(r.s!=200||!r.j||!r.j.url){msg(i.title,"gone",false);return}
+  var u=ORIGIN+r.j.url;
+  return fetch(u,{headers:{Range:"bytes=0-0"}}).then(function(x){
+   if(x.status==413){msg(i.title,"big",true);return}
+   if(x.status!=200&&x.status!=206){msg(i.title,"gone",false);return}
+   if(!window.pdfjsLib){msg(i.title,"noPdf",false);return}
+   $("#rd-t").textContent=i.title;$("#rd-n").textContent="";$("#rd-p").innerHTML='<p class="m">'+t("prep")+'</p>';
+   $("#rd-d").innerHTML=body?'<details class="msg"><summary>'+t("rdBook")+'</summary>'+body+'</details>':"";
+   setOn("s-read",true);push();pdfZ=1;
+   pdfjsLib.GlobalWorkerOptions.workerSrc="pdfjs/pdf.worker.min.js";
+   pdfjsLib.getDocument({url:u,disableRange:true,disableStream:true}).promise.then(function(doc){pdfDoc=doc;buildPages()}).catch(function(){$("#rd-p").innerHTML='<div class="msg">'+t("gone")+'</div>'});
+  });
+ }).catch(function(){msg(i.title,"net",false)});
+}
+function buildPages(){
+ var w=$("#rd-p"),sc=$("#s-read"),ratio=sc.scrollHeight>0?sc.scrollTop/sc.scrollHeight:0;w.innerHTML="";
+ $("#rd-n").textContent="1/"+pdfDoc.numPages;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done=1;renderPage(e.target)}})},{root:sc,rootMargin:"700px"});
+ for(var n=1;n<=pdfDoc.numPages;n++){var d=document.createElement("div");d.className="pg";d.dataset.n=n;d.style.minHeight="420px";w.appendChild(d);io.observe(d)}
+ sc.scrollTop=ratio*sc.scrollHeight;
+}
+function renderPage(div){
+ if(!pdfDoc)return;var dpr=Math.min(window.devicePixelRatio||1,2);
+ pdfDoc.getPage(+div.dataset.n).then(function(p){
+  var base=p.getViewport({scale:1}),cw=Math.min(window.innerWidth,440)-24,s=cw/base.width*pdfZ,vp=p.getViewport({scale:s*dpr});
+  var c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/dpr)+"px";c.style.height=(vp.height/dpr)+"px";
+  div.style.minHeight="";div.innerHTML="";div.appendChild(c);p.render({canvasContext:c.getContext("2d"),viewport:vp});
+ });
+}
+document.addEventListener("DOMContentLoaded",function(){var sc=$("#s-read"),raf=0;sc.addEventListener("scroll",function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;if(!pdfDoc)return;var pgs=document.querySelectorAll("#rd-p .pg"),mid=window.innerHeight/2,cur=1;for(var k=0;k<pgs.length;k++){var r=pgs[k].getBoundingClientRect();if(r.top<=mid)cur=k+1;else break}$("#rd-n").textContent=cur+"/"+pdfDoc.numPages})})});
+function zoom(d){if(!pdfDoc)return;var z=[1,1.5,2,3],i=z.indexOf(pdfZ)+d;if(i<0||i>=z.length)return;pdfZ=z[i];buildPages()}
 function plain(s){return String(s||"").replace(/<[^>]*>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,"&")}
 function openItem(i){
  var body=i.body?'<p>'+esc(plain(i.body)).replace(/\n/g,"<br>")+'</p>':"";
@@ -275,7 +318,8 @@ function openItem(i){
   var l=i.url?'<p><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.url)+'</a></p>':"";
   showV(i.title,(body+l)||'<p class="m">'+t("noFile")+'</p>');return;
  }
- if(i.kind=="pdf"||i.kind=="document"){showV(i.title,body+'<div class="msg">'+t("noPdf")+'</div>');return}
+ if(i.kind=="pdf"){openPdf(i,body);return}
+ if(i.kind=="document"){showV(i.title,body+'<div class="msg">'+t("noPdf")+'</div>');return}
  showV(i.title,'<p class="m">'+t("prep")+'</p>');
  api("/items/"+i.id+"/ticket",{method:"POST"}).then(function(r){
   if(r.s==401){msg(i.title,"needLogin",false);return}
@@ -363,6 +407,8 @@ document.addEventListener("click",function(e){
   else if(a=="setfa")setLang("fa");else if(a=="seten")setLang("en");
   else if(a=="retry")loadPanels();
   else if(a=="menu")openMenu();
+  else if(a=="zin")zoom(1);
+  else if(a=="zout")zoom(-1);
   else if(a=="theme")toggleTheme();
  }
 });
