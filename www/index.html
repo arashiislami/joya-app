@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1C36">
+<script>try{var th=localStorage.getItem("jth");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
 <title>joyaeft</title>
 <style>
 :root{--bg:#0B1C36;--bg2:#1C3453;--card:#122A4D;--card2:#183560;--ink:#F3EEE1;--mut:#9FB0C8;--gold:#D8B35F;--gold2:#BF984D;--on:#0B1C36;--line:rgba(216,179,95,.2);--tint:rgba(216,179,95,.14);--shadow:0 8px 24px rgba(0,0,0,.28);box-sizing:border-box}
-@media (prefers-color-scheme:light){:root{--bg:#F6F3EC;--bg2:#E8E1D0;--card:#FFFFFF;--card2:#FBF8F1;--ink:#0B1C36;--mut:#5A6A82;--gold:#A87D2A;--gold2:#BF984D;--on:#0B1C36;--line:rgba(11,28,54,.1);--tint:rgba(168,125,42,.12);--shadow:0 6px 18px rgba(11,28,54,.08)}}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#F6F3EC;--bg2:#E8E1D0;--card:#FFFFFF;--card2:#FBF8F1;--ink:#0B1C36;--mut:#5A6A82;--gold:#A87D2A;--gold2:#BF984D;--on:#0B1C36;--line:rgba(11,28,54,.1);--tint:rgba(168,125,42,.12);--shadow:0 6px 18px rgba(11,28,54,.08)}}:root[data-theme="light"]{--bg:#F6F3EC;--bg2:#E8E1D0;--card:#FFFFFF;--card2:#FBF8F1;--ink:#0B1C36;--mut:#5A6A82;--gold:#A87D2A;--gold2:#BF984D;--on:#0B1C36;--line:rgba(11,28,54,.1);--tint:rgba(168,125,42,.12);--shadow:0 6px 18px rgba(11,28,54,.08)}:root[data-theme="dark"]{--bg:#0B1C36;--bg2:#1C3453;--card:#122A4D;--card2:#183560;--ink:#F3EEE1;--mut:#9FB0C8;--gold:#D8B35F;--gold2:#BF984D;--on:#0B1C36;--line:rgba(216,179,95,.2);--tint:rgba(216,179,95,.14);--shadow:0 8px 24px rgba(0,0,0,.28)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{color:var(--ink);font:400 16px/1.75 Tahoma,sans-serif;-webkit-touch-callout:none;background:var(--bg) radial-gradient(120% 55% at 85% -8%,var(--bg2) 0%,transparent 62%) no-repeat;padding-top:env(safe-area-inset-top,0px)}
@@ -82,6 +83,17 @@ nav .fab span{font-size:10px;font-weight:700}
 @keyframes pt{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.5);opacity:1}}
 .spin{animation:sp 30s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}
 video,audio,img.ph{width:100%;border-radius:18px;margin:14px 0;background:#050d1a;box-shadow:var(--shadow);-webkit-user-select:none;user-select:none}audio{background:none;box-shadow:none}
+.ib{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--gold)}
+.ci{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--gold);display:grid;place-items:center;flex:none}
+.dr{position:absolute;inset-block:0;inset-inline-start:0;width:84%;max-width:340px;background:var(--bg);border-inline-end:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 16px 24px;overflow:auto;box-shadow:var(--shadow);animation:drR .28s both}
+[dir=ltr] .dr{animation-name:drL}
+@keyframes drR{from{transform:translateX(100%)}to{transform:none}}@keyframes drL{from{transform:translateX(-100%)}to{transform:none}}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:14px}.dh img{width:48px;height:48px;border-radius:50%}.dh b{display:block;font-size:19px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:transparent;border:0;border-radius:14px;padding:9px 8px;font-size:15px}
+.mi:active{background:var(--tint)}.mi i{width:38px;height:38px;border-radius:12px;background:var(--tint);color:var(--gold);display:grid;place-items:center}.mi span{flex:1}
+.tg{font-style:normal;font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:0 8px}
+.ft{margin-top:30px;text-align:center}.ft button{background:none;border:0;color:var(--mut);font-size:13px;padding:4px 8px;text-decoration:underline}.ft p{margin:6px 0 0;color:var(--mut);font-size:12px}
+.row2 .btn{display:flex;align-items:center;justify-content:center;gap:6px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -98,6 +110,8 @@ video,audio,img.ph{width:100%;border-radius:18px;margin:14px 0;background:#050d1
 <div class="scr sheet" id="s-items"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="it-t"></h1></div><div id="it-l"></div></div></div>
 <div class="scr sheet" id="s-view" style="z-index:12"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="vw-t"></h1></div><div id="vw-b"></div></div></div>
 <div class="scr sheet" id="s-buy"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="by-t"></h1></div><div id="by-b"></div></div></div>
+<div class="scr" id="s-menu" style="background:rgba(0,0,0,.45);padding:0;z-index:40"><aside class="dr" id="dr"></aside></div>
+<div class="scr" id="s-page" style="z-index:35"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="pg-t"></h1></div><div id="pg-b"></div></div></div>
 <div class="scr" id="s-login" style="z-index:30"><div class="in"><div class="bar2"><button class="x" data-act="back" aria-label="close">✕</button><h1 id="lg-t"></h1></div><div id="lg-b"></div></div></div>
 <div class="scr" id="s-welcome" style="z-index:25"><div class="in"><div style="text-align:end"><button class="chip" data-act="lang"></button></div>
  <div class="hero"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="fl" style="top:30px;inset-inline-start:18%"></span><span class="fl" style="top:70px;inset-inline-end:14%;animation-delay:1.5s"></span><span class="fl" style="bottom:36px;inset-inline-start:30%;animation-delay:3s"></span><img src="logo.png" alt=""></div>
@@ -108,15 +122,15 @@ video,audio,img.ph{width:100%;border-radius:18px;margin:14px 0;background:#050d1
 </div>
 <script>
 var ORIGIN="https://web-production-bf98e4f2.up.railway.app",API=ORIGIN+"/api",BOT="https://t.me/joyaEFT_bot";
-var S={fa:{hello:"سلام",guest:"مهمان",sub:"EFT، تسلط و نت هفتم در یک اپ",w1:"ورود به‌عنوان کاربر",w1s:"برای کسانی که دوره خریده‌اند",w2:"ورود رایگان",w2s:"فقط محتوای رایگان",home:"خانه",lib:"محتوا",buy:"خرید",mine:"دوره‌ها",acc:"حساب",feat:"امکانات",freeSec:"رایگان",paidSec:"دوره‌های ویژه",view:"مشاهده",tintro:"آشنایی",tfree:"رایگان",tpod:"پادکست",tmore:"بیشتر",s1d:"کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی",s2d:"بازپس‌گیری اختیار",s3d:"جست‌وجوی چیزی فراتر از ذهن محدود",sbtn:"مشاهده‌ی محتوا",all:"همه",buyT:"خرید دوره",buyD:"خرید داخل اپ به‌زودی فعال می‌شود. فعلاً خرید از طریق ربات تلگرام انجام می‌شود.",buyNone:"همه‌ی بخش‌های پولی برای شما فعال است.",mineEmpty:"هنوز دوره‌ی فعالی نداری.",mineLogin:"برای دیدن دوره‌هایت وارد شو.",loginT:"ورود کاربر",lang:"زبان",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"فعال",needLogin:"برای این بخش باید وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"کتاب و PDF فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال",out:"خروج",help:"۱. در ربات تلگرام دستور /appcode را بفرستید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",loginBtn:"ورود کاربر",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"ویژه",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
-en:{hello:"Hello",guest:"Guest",sub:"EFT, Mastery and the Seventh Note in one app",w1:"Log in as a member",w1s:"For those who bought a course",w2:"Continue free",w2s:"Free content only",home:"Home",lib:"Library",buy:"Buy",mine:"Courses",acc:"Account",feat:"Explore",freeSec:"Free",paidSec:"Premium courses",view:"Open",tintro:"Intro",tfree:"Free",tpod:"Podcast",tmore:"More",s1d:"Working with inner pain and emotional and bodily experience",s2d:"Taking back your own authority",s3d:"Searching for something beyond the limited mind",sbtn:"Browse content",all:"All",buyT:"Buy a course",buyD:"In-app purchase is coming soon. For now purchases are made through the Telegram bot.",buyNone:"All paid sections are active for you.",mineEmpty:"You have no active course yet.",mineLogin:"Log in to see your courses.",loginT:"Member login",lang:"Language",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Active",needLogin:"Please log in to open this section.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active",out:"Log out",help:"1. Send /appcode to the Telegram bot.<br>2. Enter the 6-digit code here.",login:"Log in",loginBtn:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Premium",podcast:"Podcast",practice:"Practice",extra:"More"}}};
+var S={fa:{menu:"منو",theme:"تغییر حالت روز و شب",day:"حالت روز",night:"حالت شب",club:"باشگاه مشتریان",about:"درباره ما",contact:"تماس با ما",support:"پشتیبانی",group:"پیوستن به گروه",pros:"پنل مشاوران",collab:"همکاری با جویا",legal:"قوانین و حریم خصوصی",soonTag:"به‌زودی",soon:"این بخش به‌زودی داخل اپ اضافه می‌شود.",soonBot:"این بخش به‌زودی داخل اپ اضافه می‌شود. فعلاً در ربات تلگرام در دسترس است.",viaBot:"فعلاً از طریق ربات تلگرام در دسترس است.",comm:"ارتباط و همراهی",joinGroup:"پیوستن به گروه",joinGroupD:"عضو گروه گفتگوی جویا شو.",prosD:"رزرو وقت مشاوره با متخصصان.",hello:"سلام",guest:"مهمان",sub:"EFT، تسلط و نت هفتم در یک اپ",w1:"ورود به‌عنوان کاربر",w1s:"برای کسانی که دوره خریده‌اند",w2:"ورود رایگان",w2s:"فقط محتوای رایگان",home:"خانه",lib:"محتوا",buy:"خرید",mine:"دوره‌ها",acc:"حساب",feat:"امکانات",freeSec:"رایگان",paidSec:"دوره‌های ویژه",view:"مشاهده",tintro:"آشنایی",tfree:"رایگان",tpod:"پادکست",tmore:"بیشتر",s1d:"کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی",s2d:"بازپس‌گیری اختیار",s3d:"جست‌وجوی چیزی فراتر از ذهن محدود",sbtn:"مشاهده‌ی محتوا",all:"همه",buyT:"خرید دوره",buyD:"خرید داخل اپ به‌زودی فعال می‌شود. فعلاً خرید از طریق ربات تلگرام انجام می‌شود.",buyNone:"همه‌ی بخش‌های پولی برای شما فعال است.",mineEmpty:"هنوز دوره‌ی فعالی نداری.",mineLogin:"برای دیدن دوره‌هایت وارد شو.",loginT:"ورود کاربر",lang:"زبان",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"فعال",needLogin:"برای این بخش باید وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"کتاب و PDF فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال",out:"خروج",help:"۱. در ربات تلگرام دستور /appcode را بفرستید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",loginBtn:"ورود کاربر",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"ویژه",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
+en:{menu:"Menu",theme:"Switch day or night mode",day:"Day mode",night:"Night mode",club:"Members club",about:"About us",contact:"Contact us",support:"Support",group:"Join the group",pros:"Advisors panel",collab:"Work with Joya",legal:"Terms and privacy",soonTag:"Soon",soon:"This section will be added to the app soon.",soonBot:"This section will be added to the app soon. For now it is available in the Telegram bot.",viaBot:"For now this is available through the Telegram bot.",comm:"Community",joinGroup:"Join the group",joinGroupD:"Become a member of the Joya discussion group.",prosD:"Book a consultation with specialists.",hello:"Hello",guest:"Guest",sub:"EFT, Mastery and the Seventh Note in one app",w1:"Log in as a member",w1s:"For those who bought a course",w2:"Continue free",w2s:"Free content only",home:"Home",lib:"Library",buy:"Buy",mine:"Courses",acc:"Account",feat:"Explore",freeSec:"Free",paidSec:"Premium courses",view:"Open",tintro:"Intro",tfree:"Free",tpod:"Podcast",tmore:"More",s1d:"Working with inner pain and emotional and bodily experience",s2d:"Taking back your own authority",s3d:"Searching for something beyond the limited mind",sbtn:"Browse content",all:"All",buyT:"Buy a course",buyD:"In-app purchase is coming soon. For now purchases are made through the Telegram bot.",buyNone:"All paid sections are active for you.",mineEmpty:"You have no active course yet.",mineLogin:"Log in to see your courses.",loginT:"Member login",lang:"Language",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Active",needLogin:"Please log in to open this section.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active",out:"Log out",help:"1. Send /appcode to the Telegram bot.<br>2. Enter the 6-digit code here.",login:"Log in",loginBtn:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Premium",podcast:"Podcast",practice:"Practice",extra:"More"}}};
 var lang="fa",tok="",uname="",panels=null,libF="",curTab="home",carT=null;
 try{lang=localStorage.getItem("jl")||"fa";tok=localStorage.getItem("jt")||"";uname=localStorage.getItem("jn")||""}catch(e){}
 function t(k){return S[lang][k]}
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sv(p,s){return '<svg viewBox="0 0 24 24" width="'+(s||22)+'" height="'+(s||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
-var P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',lib:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',mine:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',buy:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',play:'<path d="M7 4l13 8-13 8z"/>',gift:'<path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>',pod:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H4zM17 14h3v6h-3z"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+var P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',lib:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',mine:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',buy:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',play:'<path d="M7 4l13 8-13 8z"/>',gift:'<path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>',pod:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H4zM17 14h3v6h-3z"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H4zM17 14h3v5h-3z"/><path d="M20 19c0 2-3 2-6 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c3 0 4.5 1.8 4.5 4.5"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
 var KI={video:"▶",audio:"♪",voice:"♪",pdf:"▤",document:"▤",photo:"▣",link:"↗",text:"≡"};
 var ART={a:'<svg viewBox="0 0 200 170"><circle cx="100" cy="52" r="26" fill="none" stroke="#D8B35F" stroke-width="3"/><path d="M52 150c4-34 26-48 48-48s44 14 48 48" fill="none" stroke="#D8B35F" stroke-width="3"/><g fill="#F3EEE1"><circle class="pt" cx="100" cy="24" r="4"/><circle class="pt" cx="88" cy="44" r="4" style="animation-delay:.3s"/><circle class="pt" cx="112" cy="44" r="4" style="animation-delay:.3s"/><circle class="pt" cx="90" cy="60" r="4" style="animation-delay:.6s"/><circle class="pt" cx="110" cy="60" r="4" style="animation-delay:.6s"/><circle class="pt" cx="100" cy="80" r="4" style="animation-delay:.9s"/><circle class="pt" cx="82" cy="110" r="4" style="animation-delay:1.2s"/><circle class="pt" cx="118" cy="110" r="4" style="animation-delay:1.2s"/></g></svg>',
 b:'<svg viewBox="0 0 200 170"><g fill="#0B1C36"><rect x="28" y="110" width="34" height="50" rx="8" opacity=".55"/><rect x="76" y="78" width="34" height="82" rx="8" opacity=".75"/><rect x="124" y="40" width="34" height="120" rx="8"/></g><circle class="pt" cx="141" cy="26" r="7" fill="#0B1C36"/></svg>',
@@ -132,6 +146,8 @@ var CAPA=(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.A
 function push(){if(!CAPA)try{history.pushState({},"")}catch(e){}}
 function closeView(){setOn("s-view",false);$("#vw-b").innerHTML=""}
 function goBack(){
+ if(on("s-page")){setOn("s-page",false);return true}
+ if(on("s-menu")){setOn("s-menu",false);return true}
  if(on("s-view")){closeView();return true}
  if(on("s-login")){setOn("s-login",false);return true}
  if(on("s-buy")){setOn("s-buy",false);return true}
@@ -155,16 +171,36 @@ function tab(n){
  ["home","lib","mine","acc"].forEach(function(v){$("#v-"+v).classList.toggle("on",v==n)});
  nav();window.scrollTo(0,0);render();
 }
+var theme="";try{theme=localStorage.getItem("jth")||""}catch(e){}
+function curDark(){return theme?theme=="dark":!(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)}
+function toggleTheme(){theme=curDark()?"light":"dark";try{localStorage.setItem("jth",theme)}catch(e){}document.documentElement.setAttribute("data-theme",theme);render();if(on("s-menu"))openMenu()}
+function hdr(inner){return '<div class="top"><button class="ib" data-act="menu" aria-label="'+t("menu")+'">'+sv(P.menu,22)+'</button>'+inner+'<button class="ib" data-act="theme" aria-label="'+t("theme")+'">'+sv(curDark()?P.sun:P.moon,20)+'</button><button class="chip" data-act="lang">'+(lang=="fa"?"EN":"فا")+'</button></div>'}
+function cc(ic,tk,dk,pg){return '<div class="gc"><i class="ci">'+sv(P[ic],22)+'</i><b>'+t(tk)+'</b><p>'+t(dk)+'</p><button class="gb" data-pg="'+pg+'">'+t("view")+'</button></div>'}
+function footer(){return '<div class="ft"><button data-pg="legal">'+t("legal")+'</button><button data-pg="about">'+t("about")+'</button><button data-pg="contact">'+t("contact")+'</button><button data-pg="support">'+t("support")+'</button><p>© joyaeft</p></div>'}
+var MI=[["club","star",1],["about","info",1],["contact","phone",1],["support","headset",0],["group","users",0],["pros","brief",1],["collab","link",1],["legal","shield",1]];
+function openMenu(){
+ $("#dr").innerHTML='<div class="dh"><img src="logo.png" alt=""><div><b>joyaeft</b><small class="m">'+t("sub")+'</small></div></div>'+MI.map(function(x){return '<button class="mi" data-pg="'+x[0]+'"><i>'+sv(P[x[1]],20)+'</i><span>'+t(x[0])+'</span>'+(x[2]?'<em class="tg">'+t("soonTag")+'</em>':'')+'</button>'}).join("")+'<div class="row2" style="margin-top:14px"><button class="btn ghost" data-act="theme">'+sv(curDark()?P.sun:P.moon,18)+' '+(curDark()?t("day"):t("night"))+'</button><button class="btn ghost" data-act="lang">'+(lang=="fa"?"English":"فارسی")+'</button></div>';
+ if(!on("s-menu")){setOn("s-menu",true);push()}
+}
+function openPage(k){
+ setOn("s-menu",false);
+ var m=MI.filter(function(x){return x[0]==k})[0]||[k,"info",1];
+ var bot=(k=="support"||k=="group"||k=="club"||k=="about"||k=="legal"||k=="pros");
+ $("#pg-t").textContent=t(k);
+ $("#pg-b").innerHTML='<div class="hero" style="height:120px"><i class="ci" style="width:72px;height:72px">'+sv(P[m[1]],34)+'</i></div><div class="msg">'+t(m[2]?(bot?"soonBot":"soon"):"viaBot")+'</div>'+(bot?'<a class="btn" style="display:block;text-align:center;text-decoration:none" href="'+BOT+'" target="_blank" rel="noopener">'+t("bot")+'</a>':'');
+ if(!on("s-page")){setOn("s-page",true);push()}
+}
 function sec(k){return '<div class="st">'+t(k)+'</div>'}
 function gcard(p,i){return '<div class="gc" style="animation-delay:'+(i*.05)+'s"><b>'+esc(p.title)+(p.locked?" 🔒":"")+'</b><p>'+esc(p.desc||(p.count+" "+t("cnt")))+'</p><button class="gb" data-slug="'+esc(p.slug)+'">'+t("view")+'</button></div>'}
 function lrow(p){return '<button class="card" data-slug="'+esc(p.slug)+'"><span class="bd'+(p.locked?" lk":"")+'">'+(p.locked?"🔒":"◈")+'</span><span class="tx"><b>'+esc(p.title)+'</b><small>'+p.count+' '+t("cnt")+' · '+(p.paid?(p.locked?t("paid"):t("bought")):t("free"))+'</small></span><span class="chev"></span></button>'}
 function netErr(){return '<div class="msg">'+t("net")+'</div><button class="chip" data-act="retry">'+t("retry")+'</button>'}
 function slide(c,title,k){return '<div class="sl '+c+'" data-i="'+(c=="a"?0:c=="b"?1:2)+'"><h3>'+title+'</h3><p>'+t(k)+'</p><button class="go" data-act="lib">'+t("sbtn")+'</button>'+ART[c]+'</div>'}
 function renderHome(){
- var h='<div class="top"><img src="logo.png" alt=""><div class="hi"><small>'+t("hello")+'</small><b>'+esc(uname||t("guest"))+'</b></div><button class="chip" data-act="lang">'+(lang=="fa"?"EN":"فا")+'</button></div>';
+ var h=hdr('<img src="logo.png" alt=""><div class="hi"><small>'+t("hello")+'</small><b>'+esc(uname||t("guest"))+'</b></div>');
  h+='<div class="car">'+slide("a","EFT","s1d")+slide("b",lang=="fa"?"تسلط":"Mastery","s2d")+slide("c",lang=="fa"?"نت هفتم":"Seventh Note","s3d")+'</div><div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>';
  var T=[["intro","play","tintro"],["free","gift","tfree"],["podcast","pod","tpod"],["extra","more","tmore"]];
  h+=sec("feat")+'<div class="tiles">'+T.map(function(x){return '<button class="tile" data-g="'+x[0]+'"><i>'+sv(P[x[1]],22)+'</i>'+t(x[2])+'</button>'}).join("")+'</div>';
+ h+=sec("comm")+'<div class="g2">'+cc("users","joinGroup","joinGroupD","group")+cc("brief","pros","prosD","pros")+'</div>';
  if(panels===null)h+='<p class="m">'+t("load")+'</p>';
  else if(panels===false)h+=netErr();
  else{
@@ -172,10 +208,10 @@ function renderHome(){
   if(fr.length)h+=sec("freeSec")+'<div class="g2">'+fr.map(gcard).join("")+'</div>';
   if(pd.length)h+=sec("paidSec")+pd.map(lrow).join("");
  }
- $("#v-home").innerHTML=h;startCar();
+ h+=footer();$("#v-home").innerHTML=h;startCar();
 }
 function renderLib(){
- var h='<div class="top"><div class="hi"><b style="font-size:22px">'+t("lib")+'</b></div></div>';
+ var h=hdr('<div class="hi"><b style="font-size:22px">'+t("lib")+'</b></div>');
  if(panels===null)h+='<p class="m">'+t("load")+'</p>';
  else if(panels===false)h+=netErr();
  else{
@@ -187,7 +223,7 @@ function renderLib(){
  $("#v-lib").innerHTML=h;
 }
 function renderMine(){
- var h='<div class="top"><div class="hi"><b style="font-size:22px">'+t("mine")+'</b></div></div>';
+ var h=hdr('<div class="hi"><b style="font-size:22px">'+t("mine")+'</b></div>');
  if(!tok)h+='<div class="msg">'+t("mineLogin")+'</div><button class="btn" data-act="w1">'+t("loginBtn")+'</button>';
  else if(panels===null)h+='<p class="m">'+t("load")+'</p>';
  else if(panels===false)h+=netErr();
@@ -195,7 +231,7 @@ function renderMine(){
  $("#v-mine").innerHTML=h;
 }
 function renderAcc(){
- var h='<div class="top"><div class="hi"><b style="font-size:22px">'+t("acc")+'</b></div></div><div class="msg who"><img src="logo.png" alt=""><div><b>'+(tok?t("in")+(uname?": "+esc(uname):""):t("guest"))+'</b><br><span class="m">joyaeft v0.3</span></div></div>';
+ var h=hdr('<div class="hi"><b style="font-size:22px">'+t("acc")+'</b></div>')+'<div class="msg who"><img src="logo.png" alt=""><div><b>'+(tok?t("in")+(uname?": "+esc(uname):""):t("guest"))+'</b><br><span class="m">joyaeft v0.3</span></div></div>';
  h+='<div class="st">'+t("lang")+'</div><div class="row2"><button class="btn'+(lang=="fa"?"":" ghost")+'" data-act="setfa">فارسی</button><button class="btn'+(lang=="en"?"":" ghost")+'" data-act="seten">English</button></div>';
  h+=tok?'<button class="btn ghost" style="margin-top:18px" data-act="out">'+t("out")+'</button>':'<button class="btn" style="margin-top:18px" data-act="w1">'+t("loginBtn")+'</button>';
  $("#v-acc").innerHTML=h;
@@ -271,10 +307,11 @@ function doLogin(){
 }
 function logout(){tok="";uname="";try{localStorage.removeItem("jt");localStorage.removeItem("jn")}catch(e){}setOn("s-welcome",true);tab("home");loadPanels()}
 function applyW(){$("#w-sub").textContent=t("sub");$("#w1").textContent=t("w1");$("#w1s").textContent=t("w1s");$("#w2").textContent=t("w2");$("#w2s").textContent=t("w2s");document.querySelector("#s-welcome [data-act=lang]").textContent=lang=="fa"?"EN":"فا"}
-function setLang(l){lang=l;try{localStorage.setItem("jl",l)}catch(e){}applyW();nav();loadPanels();if(on("s-login"))openLogin()}
+function setLang(l){lang=l;try{localStorage.setItem("jl",l)}catch(e){}applyW();nav();loadPanels();if(on("s-login"))openLogin();if(on("s-menu"))openMenu()}
 document.addEventListener("click",function(e){
  var b=e.target.closest("button,a");if(!b)return;var d=b.dataset;
- if(d.tab)tab(d.tab);
+ if(d.pg)openPage(d.pg);
+ else if(d.tab)tab(d.tab);
  else if(d.slug)openPanel(d.slug);
  else if(d.n!==undefined)openItem(window._items[+d.n]);
  else if(d.g!==undefined){libF=d.g;tab("lib")}
@@ -290,8 +327,11 @@ document.addEventListener("click",function(e){
   else if(a=="lang")setLang(lang=="fa"?"en":"fa");
   else if(a=="setfa")setLang("fa");else if(a=="seten")setLang("en");
   else if(a=="retry")loadPanels();
+  else if(a=="menu")openMenu();
+  else if(a=="theme")toggleTheme();
  }
 });
+document.addEventListener("click",function(e){if(e.target.id=="s-menu")setOn("s-menu",false)});
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
 nav();applyW();setOn("s-welcome",!tok);loadPanels();
 if(tok)api("/me").then(function(r){if(r.s==200&&r.j){uname=r.j.name||uname;try{localStorage.setItem("jn",uname)}catch(e){}render()}else if(r.s==401){tok="";try{localStorage.removeItem("jt")}catch(e){}setOn("s-welcome",true);loadPanels()}}).catch(function(){});
