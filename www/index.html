@@ -200,7 +200,7 @@ function textPage(k){
 }
 function slotsHtml(x){
  var S=x.slots||[];if(!S.length)return '<br><span class="m">'+t("noSlots")+'</span>';
- var loc=lang=="fa"?"fa-IR":"en-GB",g={},ord=[];
+ var loc=lang=="fa"?"fa-IR-u-ca-persian":"en-GB-u-ca-gregory",g={},ord=[];
  S.forEach(function(s){var d=new Date(s),k=d.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"});if(!g[k]){g[k]=[];ord.push(k)}g[k].push(d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}))});
  return '<details style="margin-top:6px"><summary>'+t("slotsT")+' ('+S.length+')</summary>'+ord.map(function(k){return '<p style="margin:6px 0 2px"><b>'+esc(k)+'</b></p>'+g[k].map(function(hh){return '<a class="chip" style="display:inline-block;margin:2px" href="'+BOT+'" target="_blank" rel="noopener">'+esc(hh)+'</a>'}).join("")}).join("")+'<p class="m" style="margin:8px 0 0">'+t("slotNote")+'</p></details>';
 }
