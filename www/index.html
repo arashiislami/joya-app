@@ -99,6 +99,8 @@ video,audio,img.ph{width:100%;border-radius:18px;margin:14px 0;background:#050d1
 #s-read{-webkit-user-select:none;user-select:none}
 .bdg{position:absolute;top:-4px;inset-inline-end:-4px;background:#d64545;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .toast{position:fixed;inset-inline:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:60;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);animation:up .3s both}
+.fi{letter-spacing:0;font-size:16px;text-align:start;margin:8px 0}
+textarea.fi{font:inherit;font-size:16px;width:100%;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
 a.card{text-decoration:none;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -130,8 +132,8 @@ a.card{text-decoration:none;color:inherit}
 </div>
 <script>
 var ORIGIN="https://web-production-bf98e4f2.up.railway.app",API=ORIGIN+"/api",BOT="https://t.me/joyaEFT_bot";
-var S={fa:{noAdv:"فعلاً مشاوری ثبت نشده است.",advWarn:"مراجع محترم: توجه داشته باشید که تا ۲۲ ساعت قبل از زمان نوبت امکان کنسل کردن جلسه و بازگشت وجه وجود دارد و پس از آن هزینه‌ی پرداختی بازگشت نخواهد داشت. با تشکر از اعتماد و همراهی شما",inbox:"پیام‌ها",noMsg:"هنوز پیامی ندارید.",calJ:"تقویم شمسی",calG:"تقویم میلادی",slotsT:"زمان‌های آزاد",noSlots:"فعلاً زمان آزادی ثبت نشده.",slotNote:"زمان‌ها به وقت گوشی شماست. برای رزرو، ربات را باز کنید.",advNote:"رزرو وقت و پرداخت فعلاً از طریق ربات تلگرام انجام می‌شود.",toman:"تومان",rdBook:"درباره‌ی کتاب",tgLogin:"ورود با تلگرام",tgLoginS:"فقط یک لمس در ربات",wait:"منتظر تأیید در ربات… بعد از تأیید به اپ برگردید.",or:"یا با کد ۶ رقمی",expired:"درخواست منقضی شد. دوباره امتحان کنید.",ig1:"اینستاگرام آرش اسلامی",ig2:"اینستاگرام جویا",tg:"تلگرام جویا",yt:"یوتیوب",ph:"تلفن",em:"ایمیل",menu:"منو",theme:"تغییر حالت روز و شب",day:"حالت روز",night:"حالت شب",club:"باشگاه مشتریان",about:"درباره ما",contact:"تماس با ما",support:"پشتیبانی",group:"پیوستن به گروه",pros:"پنل مشاوران",collab:"همکاری با جویا",legal:"قوانین و حریم خصوصی",soonTag:"به‌زودی",soon:"این بخش به‌زودی داخل اپ اضافه می‌شود.",soonBot:"این بخش به‌زودی داخل اپ اضافه می‌شود. فعلاً در ربات تلگرام در دسترس است.",viaBot:"فعلاً از طریق ربات تلگرام در دسترس است.",comm:"ارتباط و همراهی",joinGroup:"پیوستن به گروه",joinGroupD:"عضو گروه گفتگوی جویا شو.",prosD:"رزرو وقت مشاوره با متخصصان.",hello:"سلام",guest:"مهمان",sub:"EFT، تسلط و نت هفتم در یک اپ",w1:"ورود به‌عنوان کاربر",w1s:"برای کسانی که دوره خریده‌اند",w2:"ورود رایگان",w2s:"فقط محتوای رایگان",home:"خانه",lib:"محتوا",buy:"خرید",mine:"دوره‌ها",acc:"حساب",feat:"امکانات",freeSec:"رایگان",paidSec:"دوره‌های ویژه",view:"مشاهده",tintro:"آشنایی",tfree:"رایگان",tpod:"پادکست",tmore:"بیشتر",s1d:"کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی",s2d:"بازپس‌گیری اختیار",s3d:"جست‌وجوی چیزی فراتر از ذهن محدود",sbtn:"مشاهده‌ی محتوا",all:"همه",buyT:"خرید دوره",buyD:"خرید داخل اپ به‌زودی فعال می‌شود. فعلاً خرید از طریق ربات تلگرام انجام می‌شود.",buyNone:"همه‌ی بخش‌های پولی برای شما فعال است.",mineEmpty:"هنوز دوره‌ی فعالی نداری.",mineLogin:"برای دیدن دوره‌هایت وارد شو.",loginT:"ورود کاربر",lang:"زبان",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"فعال",needLogin:"برای این بخش باید وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"کتاب و PDF فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال",out:"خروج",help:"۱. در ربات دکمه‌ی «📱 کد ورود به اپ» را بزنید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",loginBtn:"ورود کاربر",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"کتاب‌ها",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
-en:{noAdv:"No advisors are listed yet.",advWarn:"Dear client: you can cancel a session and receive a refund up to 22 hours before the appointment time; after that, the amount paid is non-refundable. Thank you for your trust and cooperation.",inbox:"Messages",noMsg:"No messages yet.",calJ:"Jalali calendar",calG:"Gregorian calendar",slotsT:"Available times",noSlots:"No available times yet.",slotNote:"Times are shown in your phone time zone. Open the bot to book.",advNote:"Booking and payment are currently done through the Telegram bot.",toman:"Toman",rdBook:"About the book",tgLogin:"Log in with Telegram",tgLoginS:"One tap in the bot",wait:"Waiting for your confirmation in the bot… return to the app afterwards.",or:"or use the 6-digit code",expired:"The request expired. Please try again.",ig1:"Instagram: Arash Islami",ig2:"Instagram: Joya",tg:"Telegram: Joya",yt:"YouTube",ph:"Phone",em:"Email",menu:"Menu",theme:"Switch day or night mode",day:"Day mode",night:"Night mode",club:"Members club",about:"About us",contact:"Contact us",support:"Support",group:"Join the group",pros:"Advisors panel",collab:"Work with Joya",legal:"Terms and privacy",soonTag:"Soon",soon:"This section will be added to the app soon.",soonBot:"This section will be added to the app soon. For now it is available in the Telegram bot.",viaBot:"For now this is available through the Telegram bot.",comm:"Community",joinGroup:"Join the group",joinGroupD:"Become a member of the Joya discussion group.",prosD:"Book a consultation with specialists.",hello:"Hello",guest:"Guest",sub:"EFT, Mastery and the Seventh Note in one app",w1:"Log in as a member",w1s:"For those who bought a course",w2:"Continue free",w2s:"Free content only",home:"Home",lib:"Library",buy:"Buy",mine:"Courses",acc:"Account",feat:"Explore",freeSec:"Free",paidSec:"Premium courses",view:"Open",tintro:"Intro",tfree:"Free",tpod:"Podcast",tmore:"More",s1d:"Working with inner pain and emotional and bodily experience",s2d:"Taking back your own authority",s3d:"Searching for something beyond the limited mind",sbtn:"Browse content",all:"All",buyT:"Buy a course",buyD:"In-app purchase is coming soon. For now purchases are made through the Telegram bot.",buyNone:"All paid sections are active for you.",mineEmpty:"You have no active course yet.",mineLogin:"Log in to see your courses.",loginT:"Member login",lang:"Language",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Active",needLogin:"Please log in to open this section.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active",out:"Log out",help:"1. In the bot, tap “📱 App login code”.<br>2. Enter the 6-digit code here.",login:"Log in",loginBtn:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Books",podcast:"Podcast",practice:"Practice",extra:"More"}}};
+var S={fa:{noAdv:"فعلاً مشاوری ثبت نشده است.",advWarn:"مراجع محترم: توجه داشته باشید که تا ۲۲ ساعت قبل از زمان نوبت امکان کنسل کردن جلسه و بازگشت وجه وجود دارد و پس از آن هزینه‌ی پرداختی بازگشت نخواهد داشت. با تشکر از اعتماد و همراهی شما",inbox:"پیام‌ها",aboutAdv:"درباره‌ی مشاور",bkTitle:"نوبت مشاوره",bkName:"نام و نام خانوادگی",bkContact:"شماره‌ی تلفن یا ایمیل",bkContinue:"ادامه",bkTg:"یا ورود با تلگرام",bkChoose:"روش پرداخت را انتخاب کنید:",bkCard:"کارت‌به‌کارت",bkUsdt:"تتر (USDT)",bkPayAmount:"مبلغ قابل پرداخت",bkCardNo:"شماره‌ی کارت",bkHolder:"به نام",bkAddr:"آدرس کیف پول (شبکه‌ی TRC20)",bkHold:"این زمان تا {m} دقیقه برای شما نگه داشته می‌شود. در این مدت رسید پرداخت را بفرستید.",bkProof:"عکس رسید پرداخت:",bkProofNote:"یا متن رسید (شماره‌ی پیگیری / TXID)",bkSend:"ارسال رسید",bkSent:"رسید ارسال شد. بعد از تأیید، پیام ثبت نوبت در صندوق پیام (زنگوله) می‌آید.",bkTaken:"این زمان دیگر آزاد نیست یا نوبت دیگر منتظر پرداخت نیست.",bkLimit:"به سقف نوبت‌های فعال رسیده‌اید.",bkNoPrice:"برای این مشاور هنوز قیمت ثبت نشده است.",bkErr:"خطایی رخ داد. دوباره امتحان کنید.",bkBad:"نام و تلفن یا ایمیل را کامل بنویسید.",bkProofNeed:"عکس رسید یا متن رسید (حداقل ۱۰ حرف) لازم است.",bkCopy:"کپی",myAppts:"نوبت‌های من",noAppts:"نوبتی ندارید.",stAwait:"منتظر پرداخت",stReview:"در حال بررسی رسید",stConf:"تأیید شده",stRej:"رد شده",stOther:"بسته شده",bkPay:"ثبت رسید",noMsg:"هنوز پیامی ندارید.",calJ:"تقویم شمسی",calG:"تقویم میلادی",slotsT:"زمان‌های آزاد",noSlots:"فعلاً زمان آزادی ثبت نشده.",slotNote:"زمان‌ها به وقت گوشی شماست. برای رزرو، روی یک ساعت بزنید.",advNote:"رزرو وقت و پرداخت فعلاً از طریق ربات تلگرام انجام می‌شود.",toman:"تومان",rdBook:"درباره‌ی کتاب",tgLogin:"ورود با تلگرام",tgLoginS:"فقط یک لمس در ربات",wait:"منتظر تأیید در ربات… بعد از تأیید به اپ برگردید.",or:"یا با کد ۶ رقمی",expired:"درخواست منقضی شد. دوباره امتحان کنید.",ig1:"اینستاگرام آرش اسلامی",ig2:"اینستاگرام جویا",tg:"تلگرام جویا",yt:"یوتیوب",ph:"تلفن",em:"ایمیل",menu:"منو",theme:"تغییر حالت روز و شب",day:"حالت روز",night:"حالت شب",club:"باشگاه مشتریان",about:"درباره ما",contact:"تماس با ما",support:"پشتیبانی",group:"پیوستن به گروه",pros:"پنل مشاوران",collab:"همکاری با جویا",legal:"قوانین و حریم خصوصی",soonTag:"به‌زودی",soon:"این بخش به‌زودی داخل اپ اضافه می‌شود.",soonBot:"این بخش به‌زودی داخل اپ اضافه می‌شود. فعلاً در ربات تلگرام در دسترس است.",viaBot:"فعلاً از طریق ربات تلگرام در دسترس است.",comm:"ارتباط و همراهی",joinGroup:"پیوستن به گروه",joinGroupD:"عضو گروه گفتگوی جویا شو.",prosD:"رزرو وقت مشاوره با متخصصان.",hello:"سلام",guest:"مهمان",sub:"EFT، تسلط و نت هفتم در یک اپ",w1:"ورود به‌عنوان کاربر",w1s:"برای کسانی که دوره خریده‌اند",w2:"ورود رایگان",w2s:"فقط محتوای رایگان",home:"خانه",lib:"محتوا",buy:"خرید",mine:"دوره‌ها",acc:"حساب",feat:"امکانات",freeSec:"رایگان",paidSec:"دوره‌های ویژه",view:"مشاهده",tintro:"آشنایی",tfree:"رایگان",tpod:"پادکست",tmore:"بیشتر",s1d:"کار با رنج‌های درونی و تجربه‌های عاطفی و بدنی",s2d:"بازپس‌گیری اختیار",s3d:"جست‌وجوی چیزی فراتر از ذهن محدود",sbtn:"مشاهده‌ی محتوا",all:"همه",buyT:"خرید دوره",buyD:"خرید داخل اپ به‌زودی فعال می‌شود. فعلاً خرید از طریق ربات تلگرام انجام می‌شود.",buyNone:"همه‌ی بخش‌های پولی برای شما فعال است.",mineEmpty:"هنوز دوره‌ی فعالی نداری.",mineLogin:"برای دیدن دوره‌هایت وارد شو.",loginT:"ورود کاربر",lang:"زبان",load:"در حال بارگذاری…",retry:"تلاش دوباره",none:"فعلاً محتوایی نیست.",net:"اتصال به سرور برقرار نشد. اینترنت را بررسی کنید.",cnt:"مورد",free:"رایگان",paid:"پولی",bought:"فعال",needLogin:"برای این بخش باید وارد شوید.",needBuy:"این بخش پولی است و هنوز برای حساب شما فعال نشده. خرید از طریق ربات انجام می‌شود.",bot:"باز کردن ربات تلگرام",noTitle:"بدون عنوان",noFile:"این مورد فایلی ندارد.",prep:"در حال آماده‌سازی…",big:"این فایل بزرگ است و فعلاً در اپ پخش نمی‌شود. آن را از ربات ببینید.",gone:"فایل در دسترس نیست. کمی بعد دوباره امتحان کنید.",noPdf:"کتاب و PDF فعلاً داخل اپ باز نمی‌شود. کتاب‌خوان درون‌اپ در نسخه‌ی بعد اضافه می‌شود.",in:"وارد شده‌اید",paidN:"بخش‌های پولی فعال",out:"خروج",help:"۱. در ربات دکمه‌ی «📱 کد ورود به اپ» را بزنید.<br>۲. کد ۶ رقمی را اینجا وارد کنید.",login:"ورود",loginBtn:"ورود کاربر",bad:"کد درست نیست یا منقضی شده. در ربات دوباره /appcode بزنید.",many:"تلاش بیش از حد. کمی بعد دوباره امتحان کنید.",g:{intro:"آشنایی",free:"رایگان",path:"مسیرها",special:"مهارت‌ها",vip:"کتاب‌ها",podcast:"پادکست",practice:"تمرین",extra:"بیشتر"}},
+en:{noAdv:"No advisors are listed yet.",advWarn:"Dear client: you can cancel a session and receive a refund up to 22 hours before the appointment time; after that, the amount paid is non-refundable. Thank you for your trust and cooperation.",inbox:"Messages",aboutAdv:"About the advisor",bkTitle:"Book a session",bkName:"Full name",bkContact:"Phone number or email",bkContinue:"Continue",bkTg:"or log in with Telegram",bkChoose:"Choose a payment method:",bkCard:"Card transfer",bkUsdt:"Tether (USDT)",bkPayAmount:"Amount to pay",bkCardNo:"Card number",bkHolder:"Name",bkAddr:"Wallet address (TRC20)",bkHold:"This time is held for you for {m} minutes. Send your payment receipt within that time.",bkProof:"Photo of the payment receipt:",bkProofNote:"or the receipt text (reference number / TXID)",bkSend:"Send receipt",bkSent:"Receipt sent. After it is confirmed, your booking message arrives in the inbox (bell icon).",bkTaken:"This time is no longer available, or the booking is no longer awaiting payment.",bkLimit:"You have reached the limit of active bookings.",bkNoPrice:"This advisor has no price set yet.",bkErr:"Something went wrong. Please try again.",bkBad:"Please enter your name and a phone number or email.",bkProofNeed:"A receipt photo or receipt text (at least 10 characters) is required.",bkCopy:"Copy",myAppts:"My bookings",noAppts:"You have no bookings.",stAwait:"Awaiting payment",stReview:"Receipt under review",stConf:"Confirmed",stRej:"Rejected",stOther:"Closed",bkPay:"Send receipt",noMsg:"No messages yet.",calJ:"Jalali calendar",calG:"Gregorian calendar",slotsT:"Available times",noSlots:"No available times yet.",slotNote:"Times are shown in your phone time zone. Tap a time to book.",advNote:"Booking and payment are currently done through the Telegram bot.",toman:"Toman",rdBook:"About the book",tgLogin:"Log in with Telegram",tgLoginS:"One tap in the bot",wait:"Waiting for your confirmation in the bot… return to the app afterwards.",or:"or use the 6-digit code",expired:"The request expired. Please try again.",ig1:"Instagram: Arash Islami",ig2:"Instagram: Joya",tg:"Telegram: Joya",yt:"YouTube",ph:"Phone",em:"Email",menu:"Menu",theme:"Switch day or night mode",day:"Day mode",night:"Night mode",club:"Members club",about:"About us",contact:"Contact us",support:"Support",group:"Join the group",pros:"Advisors panel",collab:"Work with Joya",legal:"Terms and privacy",soonTag:"Soon",soon:"This section will be added to the app soon.",soonBot:"This section will be added to the app soon. For now it is available in the Telegram bot.",viaBot:"For now this is available through the Telegram bot.",comm:"Community",joinGroup:"Join the group",joinGroupD:"Become a member of the Joya discussion group.",prosD:"Book a consultation with specialists.",hello:"Hello",guest:"Guest",sub:"EFT, Mastery and the Seventh Note in one app",w1:"Log in as a member",w1s:"For those who bought a course",w2:"Continue free",w2s:"Free content only",home:"Home",lib:"Library",buy:"Buy",mine:"Courses",acc:"Account",feat:"Explore",freeSec:"Free",paidSec:"Premium courses",view:"Open",tintro:"Intro",tfree:"Free",tpod:"Podcast",tmore:"More",s1d:"Working with inner pain and emotional and bodily experience",s2d:"Taking back your own authority",s3d:"Searching for something beyond the limited mind",sbtn:"Browse content",all:"All",buyT:"Buy a course",buyD:"In-app purchase is coming soon. For now purchases are made through the Telegram bot.",buyNone:"All paid sections are active for you.",mineEmpty:"You have no active course yet.",mineLogin:"Log in to see your courses.",loginT:"Member login",lang:"Language",load:"Loading…",retry:"Try again",none:"No content yet.",net:"Could not reach the server. Check your internet.",cnt:"items",free:"Free",paid:"Paid",bought:"Active",needLogin:"Please log in to open this section.",needBuy:"This section is paid and is not active on your account yet. Purchases are made through the Telegram bot.",bot:"Open the Telegram bot",noTitle:"Untitled",noFile:"This item has no file.",prep:"Preparing…",big:"This file is large and cannot play in the app yet. Please open it in the bot.",gone:"The file is unavailable. Please try again shortly.",noPdf:"Books and PDFs cannot be opened inside the app yet. An in-app reader is coming in the next version.",in:"You are logged in",paidN:"Paid sections active",out:"Log out",help:"1. In the bot, tap “📱 App login code”.<br>2. Enter the 6-digit code here.",login:"Log in",loginBtn:"Log in",bad:"The code is wrong or expired. Send /appcode to the bot again.",many:"Too many attempts. Try again later.",g:{intro:"Intro",free:"Free",path:"Paths",special:"Skills",vip:"Books",podcast:"Podcast",practice:"Practice",extra:"More"}}};
 var lang="fa",tok="",uname="",panels=null,libF="",curTab="home",carT=null;
 try{lang=localStorage.getItem("jl")||"fa";tok=localStorage.getItem("jt")||"";uname=localStorage.getItem("jn")||""}catch(e){}
 function t(k){return S[lang][k]}
@@ -205,16 +207,16 @@ function isJ(){return cal?cal=="j":lang=="fa"}
 function slotsHtml(x){
  var S=x.slots||[];if(!S.length)return '<br><span class="m">'+t("noSlots")+'</span>';
  var loc=(lang=="fa"?"fa-IR":"en-GB")+"-u-ca-"+(isJ()?"persian":"gregory"),g={},ord=[];
- S.forEach(function(s){var d=new Date(s),k=d.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"});if(!g[k]){g[k]=[];ord.push(k)}g[k].push(d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}))});
- return '<details style="margin-top:6px"><summary>'+t("slotsT")+' ('+S.length+')</summary>'+ord.map(function(k){return '<p style="margin:6px 0 2px"><b>'+esc(k)+'</b></p>'+g[k].map(function(hh){return '<a class="chip" style="display:inline-block;margin:2px" href="'+BOT+'" target="_blank" rel="noopener">'+esc(hh)+'</a>'}).join("")}).join("")+'<p class="m" style="margin:8px 0 0">'+t("slotNote")+'</p></details>';
+ S.forEach(function(s,ix){var d=new Date(s),k=d.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"});if(!g[k]){g[k]=[];ord.push(k)}g[k].push([d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}),(x.slotIds||[])[ix],s])});
+ return '<details style="margin-top:6px"><summary>'+t("slotsT")+' ('+S.length+')</summary>'+ord.map(function(k){return '<p style="margin:6px 0 2px"><b>'+esc(k)+'</b></p>'+g[k].map(function(hh){return '<button class="chip" style="display:inline-block;margin:2px" data-bkslot="'+hh[1]+'" data-adv="'+x.id+'" data-at="'+esc(hh[2])+'">'+esc(hh[0])+'</button>'}).join("")}).join("")+'<p class="m" style="margin:8px 0 0">'+t("slotNote")+'</p></details>';
 }
 function advPage(){
  pageShell("pros");
  api("/advisors").then(function(r){
-  if(r.s!=200||!r.j)throw 0;var L=r.j.advisors;
-  $("#pg-b").innerHTML='<div style="margin-bottom:8px"><button class="chip" data-act="cal">'+(isJ()?t("calG"):t("calJ"))+'</button></div><div class="msg"><b>'+t("advWarn")+'</b></div>'+(L.length?L.map(function(x){
+  if(r.s!=200||!r.j)throw 0;var L=r.j.advisors;window._advMap={};L.forEach(function(x){window._advMap[x.id]=x});
+  $("#pg-b").innerHTML='<div style="margin-bottom:8px"><button class="chip" data-act="cal">'+(isJ()?t("calG"):t("calJ"))+'</button>'+(tok?' <button class="chip" data-act="myappts">'+t("myAppts")+'</button>':'')+'</div><div class="msg"><b>'+t("advWarn")+'</b></div>'+(L.length?L.map(function(x){
    var fee=[x.feeToman?x.feeToman.toLocaleString()+" "+t("toman"):"",x.feeUsdt?x.feeUsdt+" USDT":""].filter(Boolean).join(" · ");
-   return '<div class="msg"><b>'+esc(x.name)+'</b>'+(x.country?' · '+esc(x.country):'')+'<br><span class="m">'+esc(plain(x.spec))+'</span>'+(x.ratings?'<br>★ '+x.rating+' ('+x.ratings+')':'')+(fee?'<br>'+esc(fee):'')+slotsHtml(x)+(x.bio?'<details style="margin-top:6px"><summary>'+t("rdBook")+'</summary>'+esc(plain(x.bio)).replace(/\n/g,"<br>")+'</details>':'')+'</div>';
+   return '<div class="msg"><b>'+esc(x.name)+'</b>'+(x.country?' · '+esc(x.country):'')+'<br><span class="m">'+esc(plain(x.spec))+'</span>'+(x.ratings?'<br>★ '+x.rating+' ('+x.ratings+')':'')+(fee?'<br>'+esc(fee):'')+slotsHtml(x)+(x.bio?'<details style="margin-top:6px"><summary>'+t("aboutAdv")+'</summary>'+esc(plain(x.bio)).replace(/\n/g,"<br>")+'</details>':'')+'</div>';
   }).join(""):'<div class="msg">'+t("noAdv")+'</div>')+'<div class="msg m">'+t("advNote")+'</div>'+botBtn();
  }).catch(function(){$("#pg-b").innerHTML='<div class="msg">'+t("net")+'</div>'});
 }
@@ -354,6 +356,75 @@ function pollInbox(first){
  }).catch(function(){});
 }
 function startInbox(){clearInterval(inboxTimer);if(!tok)return;pollInbox(true);inboxTimer=setInterval(function(){pollInbox(false)},30000)}
+var BK=null,BKA=null;
+function money(x,c){return c=="toman"?Number(x).toLocaleString()+" "+t("toman"):x+" USDT"}
+function whenStr(at){return new Date(at).toLocaleString((lang=="fa"?"fa-IR":"en-GB")+"-u-ca-"+(isJ()?"persian":"gregory"),{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"})}
+function startBooking(aid,sid,at){
+ var x=(window._advMap||{})[aid];if(!x)return;
+ BK={adv:x,sid:sid,at:at};pageShell("bkTitle");
+ if(tok)bkSummary();else bkRegForm();
+}
+function bkRegForm(){
+ $("#pg-b").innerHTML='<div class="msg"><b>'+esc(BK.adv.name)+'</b><br>'+esc(whenStr(BK.at))+'</div><input class="fi" id="bk-n" placeholder="'+t("bkName")+'" autocomplete="name"><input class="fi" id="bk-c" placeholder="'+t("bkContact")+'" dir="ltr" autocomplete="off"><button class="btn" data-act="bkreg">'+t("bkContinue")+'</button><p class="m" id="bk-e"></p><p style="text-align:center"><button class="chip" data-act="bktg">'+t("bkTg")+'</button></p>';
+}
+function bkRegister(){
+ var n=$("#bk-n").value.trim(),c=$("#bk-c").value.trim();
+ if(n.length<2||c.length<5){$("#bk-e").textContent=t("bkBad");return}
+ api("/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,contact:c,lang:lang})}).then(function(r){
+  if(r.s==200&&r.j&&r.j.token){tok=r.j.token;uname=n;try{localStorage.setItem("jt",tok);localStorage.setItem("jn",n);localStorage.setItem("jk",c)}catch(e){}setTimeout(startInbox,300);render();bkSummary()}
+  else $("#bk-e").textContent=t(r.s==429?"many":"bkBad");
+ }).catch(function(){$("#bk-e").textContent=t("net")});
+}
+function bkSummary(){
+ var a=BK.adv,ct="";try{ct=localStorage.getItem("jk")||""}catch(e){}
+ var h='<div class="msg"><b>'+esc(a.name)+'</b><br>'+esc(whenStr(BK.at))+'</div>';
+ if(!ct)h+='<input class="fi" id="bk-c" placeholder="'+t("bkContact")+'" dir="ltr">';
+ h+='<div class="msg"><b>'+t("advWarn")+'</b></div><p class="m">'+t("bkChoose")+'</p>';
+ if(a.feeToman)h+='<button class="btn" data-act="bkpay" data-m="card">'+t("bkCard")+' — '+esc(money(a.feeToman,"toman"))+'</button>';
+ if(a.feeUsdt)h+='<button class="btn ghost" data-act="bkpay" data-m="usdt">'+t("bkUsdt")+' — '+esc(money(a.feeUsdt,"usdt"))+'</button>';
+ if(!a.feeToman&&!a.feeUsdt)h+='<div class="msg">'+t("bkNoPrice")+'</div>';
+ $("#pg-b").innerHTML=h+'<p class="m" id="bk-e"></p>';
+}
+function bkCreate(m){
+ var ct="";try{ct=localStorage.getItem("jk")||""}catch(e){}
+ var f=$("#bk-c");if(f&&f.value.trim())ct=f.value.trim();
+ if(ct.length<5){$("#bk-e").textContent=t("bkBad");return}
+ try{localStorage.setItem("jk",ct)}catch(e){}
+ api("/appts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slot_id:BK.sid,method:m,phone:ct,name:uname})}).then(function(r){
+  if(r.s==200&&r.j){BKA=r.j;bkPay();return}
+  var e=(r.j&&r.j.error)||"";$("#bk-e").textContent=t(e=="slot_taken"?"bkTaken":e=="limit_reached"?"bkLimit":e=="no_price"?"bkNoPrice":"bkErr");
+ }).catch(function(){$("#bk-e").textContent=t("net")});
+}
+function bkPay(){
+ var a=BKA,p=a.pay||{};
+ var h='<div class="msg"><b>'+esc(a.advisor)+'</b><br>'+esc(whenStr(a.at))+'</div><div class="msg">'+t("bkPayAmount")+': <b>'+esc(money(a.amount,a.currency))+'</b>';
+ if(p.card)h+='<br>'+t("bkCardNo")+': <b dir="ltr">'+esc(p.card)+'</b> <button class="chip" data-act="bkcopy" data-v="'+esc(p.card)+'">'+t("bkCopy")+'</button><br>'+t("bkHolder")+': '+esc(p.holder||"");
+ if(p.addr)h+='<br>'+t("bkAddr")+':<br><b dir="ltr" style="word-break:break-all">'+esc(p.addr)+'</b> <button class="chip" data-act="bkcopy" data-v="'+esc(p.addr)+'">'+t("bkCopy")+'</button>';
+ h+='</div><div class="msg">'+t("bkHold").replace("{m}",a.holdMin)+'</div><div class="msg"><b>'+t("advWarn")+'</b></div><p class="m">'+t("bkProof")+'</p><input type="file" id="bk-f" accept="image/*" class="fi"><textarea class="fi" id="bk-t" rows="2" placeholder="'+t("bkProofNote")+'"></textarea><button class="btn" data-act="bksend">'+t("bkSend")+'</button><p class="m" id="bk-e"></p>';
+ $("#pg-b").innerHTML=h;
+}
+function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){cb(b)},"image/jpeg",.82)};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(file)}
+function bkSendReceipt(){
+ var f=$("#bk-f").files[0],note=$("#bk-t").value.trim();
+ if(!f&&note.length<10){$("#bk-e").textContent=t("bkProofNeed");return}
+ $("#bk-e").textContent=t("prep");
+ var go=function(blob){
+  var fd=new FormData();if(blob)fd.append("file",blob,"receipt.jpg");fd.append("note",note);
+  fetch(API+"/appts/"+BKA.id+"/receipt",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd}).then(function(r){
+   if(r.status==200){$("#pg-b").innerHTML='<div class="msg">'+t("bkSent")+'</div>';setTimeout(function(){pollInbox(false)},4000)}
+   else $("#bk-e").textContent=t(r.status==409?"bkTaken":"bkErr");
+  }).catch(function(){$("#bk-e").textContent=t("net")});
+ };
+ if(f)shrink(f,function(b){if(!b){$("#bk-e").textContent=t("bkErr");return}go(b)});else go(null);
+}
+function openAppts(){
+ pageShell("myAppts");
+ api("/appts").then(function(r){
+  if(r.s!=200||!r.j)throw 0;var L=r.j.appts;window._appts=L;
+  var SL={awaiting_payment:"stAwait",review:"stReview",confirmed:"stConf",rejected:"stRej"};
+  $("#pg-b").innerHTML=L.length?L.map(function(a,i){return '<div class="msg"><b>'+esc(a.advisor)+'</b><br>'+esc(whenStr(a.at))+'<br><span class="m">'+t(SL[a.status]||"stOther")+' · '+esc(money(a.amount,a.currency))+'</span>'+(a.status=="awaiting_payment"&&a.pay?'<br><button class="chip" data-act="bkres" data-id="'+i+'">'+t("bkPay")+'</button>':'')+'</div>'}).join(""):'<div class="msg">'+t("noAppts")+'</div>';
+ }).catch(function(){$("#pg-b").innerHTML='<div class="msg">'+t("net")+'</div>'});
+}
 function openInbox(){
  pageShell("inbox");
  api("/inbox").then(function(r){
@@ -441,7 +512,8 @@ function applyW(){$("#w-sub").textContent=t("sub");$("#w1").textContent=t("w1");
 function setLang(l){lang=l;try{localStorage.setItem("jl",l)}catch(e){}applyW();nav();loadPanels();if(on("s-login"))openLogin();if(on("s-menu"))openMenu()}
 document.addEventListener("click",function(e){
  var b=e.target.closest("button,a");if(!b)return;var d=b.dataset;
- if(d.pg)openPage(d.pg);
+ if(d.bkslot)startBooking(+d.adv,+d.bkslot,d.at);
+ else if(d.pg)openPage(d.pg);
  else if(d.tab)tab(d.tab);
  else if(d.slug)openPanel(d.slug);
  else if(d.n!==undefined)openItem(window._items[+d.n]);
@@ -463,6 +535,13 @@ document.addEventListener("click",function(e){
   else if(a=="zout")zoom(-1);
   else if(a=="theme")toggleTheme();
   else if(a=="inbox")openInbox();
+  else if(a=="bkreg")bkRegister();
+  else if(a=="bkpay")bkCreate(b.dataset.m);
+  else if(a=="bksend")bkSendReceipt();
+  else if(a=="myappts")openAppts();
+  else if(a=="bkres"){BKA=window._appts[+b.dataset.id];bkPay()}
+  else if(a=="bktg"){setOn("s-page",false);openLogin()}
+  else if(a=="bkcopy"){try{navigator.clipboard.writeText(b.dataset.v)}catch(e){}toast(t("bkCopy")+" ✓")}
   else if(a=="cal"){cal=isJ()?"g":"j";try{localStorage.setItem("jc",cal)}catch(e){}advPage()}
  }
 });
