@@ -114,6 +114,11 @@ textarea.fi{font:inherit;font-size:16px;width:100%;padding:12px;border:1px solid
 .pl.full .pc{position:absolute;left:0;right:0;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .ib.upd{background:linear-gradient(145deg,var(--gold),var(--gold2));color:var(--on);position:relative;animation:upulse 1.8s infinite}
 @keyframes upulse{0%{box-shadow:0 0 0 0 rgba(216,179,95,.75)}100%{box-shadow:0 0 0 14px rgba(216,179,95,0)}}
+.slot{display:inline-block;margin:6px;padding:12px 22px;font-size:36px;font-weight:700;line-height:1.2;border:0;border-radius:18px;background:linear-gradient(145deg,var(--gold),var(--gold2));color:#111;font-family:inherit;cursor:pointer}
+.slot:active{transform:scale(.96)}
+.dayh{font-size:26px;font-weight:700;margin:16px 0 4px}
+.calbtn{font-size:22px;padding:10px 22px;margin:4px 0}
+summary{font-size:20px;font-weight:600;padding:6px 0}
 a.card{text-decoration:none;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -222,13 +227,13 @@ function slotsHtml(x){
  var S=x.slots||[];if(!S.length)return '<br><span class="m">'+t("noSlots")+'</span>';
  var loc=(lang=="fa"?"fa-IR":"en-GB")+"-u-ca-"+(isJ()?"persian":"gregory"),g={},ord=[];
  S.forEach(function(s,ix){var d=new Date(s),k=d.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"});if(!g[k]){g[k]=[];ord.push(k)}g[k].push([d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}),(x.slotIds||[])[ix],s])});
- return '<details style="margin-top:6px"><summary>'+t("slotsT")+' ('+S.length+')</summary>'+ord.map(function(k){return '<p style="margin:6px 0 2px"><b>'+esc(k)+'</b></p>'+g[k].map(function(hh){return '<button class="chip" style="display:inline-block;margin:2px" data-bkslot="'+hh[1]+'" data-adv="'+x.id+'" data-at="'+esc(hh[2])+'">'+esc(hh[0])+'</button>'}).join("")}).join("")+'<p class="m" style="margin:8px 0 0">'+t("slotNote")+'</p></details>';
+ return '<details style="margin-top:6px"><summary>'+t("slotsT")+' ('+S.length+')</summary>'+ord.map(function(k){return '<p class="dayh">'+esc(k)+'</p>'+g[k].map(function(hh){return '<button class="slot" data-bkslot="'+hh[1]+'" data-adv="'+x.id+'" data-at="'+esc(hh[2])+'">'+esc(hh[0])+'</button>'}).join("")}).join("")+'<p class="m" style="margin:8px 0 0">'+t("slotNote")+'</p></details>';
 }
 function advPage(){
  pageShell("pros");
  api("/advisors").then(function(r){
   if(r.s!=200||!r.j)throw 0;var L=r.j.advisors;window._advMap={};L.forEach(function(x){window._advMap[x.id]=x});
-  $("#pg-b").innerHTML='<div style="margin-bottom:8px"><button class="chip" data-act="cal">'+(isJ()?t("calG"):t("calJ"))+'</button>'+(tok?' <button class="chip" data-act="myappts">'+t("myAppts")+'</button>':'')+'</div><div class="msg"><b>'+t("advWarn")+'</b></div>'+(L.length?L.map(function(x){
+  $("#pg-b").innerHTML='<div style="margin-bottom:8px"><button class="chip calbtn" data-act="cal">'+(isJ()?t("calG"):t("calJ"))+'</button>'+(tok?' <button class="chip calbtn" data-act="myappts">'+t("myAppts")+'</button>':'')+'</div><div class="msg"><b>'+t("advWarn")+'</b></div>'+(L.length?L.map(function(x){
    var fee=[x.feeToman?x.feeToman.toLocaleString()+" "+t("toman"):"",x.feeUsdt?x.feeUsdt+" USDT":""].filter(Boolean).join(" · ");
    return '<div class="msg"><b>'+esc(x.name)+'</b>'+(x.country?' · '+esc(x.country):'')+'<br><span class="m">'+esc(plain(x.spec))+'</span>'+(x.ratings?'<br>★ '+x.rating+' ('+x.ratings+')':'')+(fee?'<br>'+esc(fee):'')+slotsHtml(x)+(x.bio?'<details style="margin-top:6px"><summary>'+t("aboutAdv")+'</summary>'+esc(plain(x.bio)).replace(/\n/g,"<br>")+'</details>':'')+'</div>';
   }).join(""):'<div class="msg">'+t("noAdv")+'</div>')+'<div class="msg m">'+t("advNote")+'</div>'+botBtn();
